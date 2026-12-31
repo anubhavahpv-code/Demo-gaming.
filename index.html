@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decode YT | Gaming Products Demo Store India</title>
+<meta name="description" content="Explore fictional gaming mice, keyboards, headsets, controllers and games in the Decode YT gaming store demo. Local demo cart, pre-orders and booking enquiries — stored on your device only.">
+<meta name="theme-color" content="#080B12">
+<meta property="og:title" content="Decode YT | Gaming Products Demo Store India">
+<meta property="og:description" content="100 fictional gaming products, local demo cart, pre-orders and booking enquiries. A demo store — orders are saved on your device only.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%2300E5FF"/><stop offset="1" stop-color="%231677FF"/></linearGradient></defs><path d="M32 3 57 17v30L32 61 7 47V17Z" fill="%230B1220" stroke="url(%23g)" stroke-width="3"/><path d="M25 19h8a13 13 0 0 1 0 26h-8Zm7 7v12h1a6 6 0 0 0 0-12Z" fill="url(%23g)"/><path d="M20 50 44 14" stroke="%2300E5FF" stroke-width="2" opacity=".5"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   DECODE YT — DESIGN SYSTEM
+   Black + Cyan glass gaming UI
+   ========================================================== */
+:root{
+  --bg:#080B12;
+  --bg2:#101826;
+  --glass:rgba(20,32,48,.72);
+  --glass-soft:rgba(16,24,38,.6);
+  --cyan:#00E5FF;
+  --blue:#1677FF;
+  --text:#F2F7FF;
+  --muted:#A5B4C7;
+  --line:rgba(0,229,255,.16);
+  --line-soft:rgba(165,180,199,.14);
+  --ok:#2BD9A3;
+  --warn:#FFC24D;
+  --bad:#FF5C7A;
+  --r:12px;
+  --disp:'Rajdhani','Noto Sans Devanagari',sans-serif;
+  --brand:'Orbitron','Rajdhani',sans-serif;
+  --body:'Manrope','Noto Sans Devanagari',sans-serif;
+  --shadow:0 18px 50px -18px rgba(0,0,0,.8);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+/* layered ambient background: grid + glows */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,229,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(700px 420px at 12% -5%,rgba(22,119,255,.16),transparent 65%),
+    radial-gradient(640px 400px at 92% 8%,rgba(0,229,255,.12),transparent 65%),
+    radial-gradient(800px 500px at 50% 110%,rgba(22,119,255,.10),transparent 60%);
+}
+::selection{background:rgba(0,229,255,.3)}
+img,svg{display:block;max-width:100%}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem;color:var(--text)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.skip-link{position:absolute;left:-999px;top:8px;z-index:200;background:var(--cyan);color:#04121a;padding:8px 14px;border-radius:6px;font-weight:700}
+.skip-link:focus{left:8px}
+
+/* ---------- demo strip ---------- */
+.demo-strip{
+  background:linear-gradient(90deg,rgba(22,119,255,.25),rgba(0,229,255,.18) 50%,rgba(22,119,255,.25));
+  border-bottom:1px solid var(--line);
+  font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+  text-align:center;padding:7px 14px;color:#cfeeff;font-weight:600;
+}
+.demo-strip b{color:var(--cyan)}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:90;
+  background:rgba(8,11,18,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.head-in{display:flex;align-items:center;gap:22px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand:hover{text-decoration:none}
+.brand .logo-mark{width:40px;height:40px;filter:drop-shadow(0 0 8px rgba(0,229,255,.45))}
+.brand-word{line-height:1.05}
+.brand-word .bw1{font-family:var(--brand);font-weight:900;font-size:1.06rem;letter-spacing:.14em;color:var(--text)}
+.brand-word .bw2{font-family:var(--brand);font-weight:700;font-size:.62rem;letter-spacing:.42em;color:var(--cyan)}
+.main-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.main-nav a{
+  color:var(--muted);font-weight:600;font-size:.9rem;padding:9px 12px;border-radius:8px;
+  position:relative;transition:color .2s,background .2s;white-space:nowrap;
+}
+.main-nav a:hover{color:var(--text);background:rgba(0,229,255,.07);text-decoration:none}
+.main-nav a.active{color:var(--cyan)}
+.main-nav a.active::after{
+  content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);border-radius:2px;
+}
+.head-tools{display:flex;align-items:center;gap:10px}
+.lang-btn{
+  border:1px solid var(--line);background:var(--glass-soft);color:var(--text);
+  padding:7px 13px;border-radius:8px;font-weight:700;font-size:.85rem;
+  transition:.2s;display:flex;align-items:center;gap:6px;
+}
+.lang-btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.25)}
+.cart-btn{
+  position:relative;display:flex;align-items:center;gap:8px;
+  border:1px solid var(--line);background:var(--glass-soft);
+  color:var(--text);padding:7px 13px;border-radius:8px;font-weight:700;font-size:.85rem;transition:.2s;
+}
+.cart-btn:hover{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.3)}
+.cart-badge{
+  position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04121a;
+  border-radius:999px;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 10px rgba(0,229,255,.5);
+}
+.cart-badge.bump{animation:bump .4s ease}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.burger{
+  display:none;border:1px solid var(--line);background:var(--glass-soft);
+  width:42px;height:42px;border-radius:8px;flex-direction:column;gap:5px;align-items:center;justify-content:center;
+}
+.burger span{width:20px;height:2px;background:var(--cyan);border-radius:2px;transition:.25s;box-shadow:0 0 6px rgba(0,229,255,.6)}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{
+  display:none;flex-direction:column;padding:10px 20px 18px;gap:2px;
+  border-top:1px solid var(--line-soft);background:rgba(8,11,18,.96);
+}
+.mobile-nav a{color:var(--muted);font-weight:700;padding:12px 10px;border-radius:8px;font-size:1rem}
+.mobile-nav a.active,.mobile-nav a:hover{color:var(--cyan);background:rgba(0,229,255,.07);text-decoration:none}
+.mobile-nav .mn-tools{display:flex;gap:10px;padding:12px 10px 4px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--disp);font-weight:700;letter-spacing:.05em;font-size:1rem;
+  padding:12px 24px;border-radius:10px;border:1px solid transparent;
+  transition:transform .18s,box-shadow .25s,background .2s,border-color .2s,color .2s;
+  text-decoration:none !important;
+}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04121a;
+  box-shadow:0 0 22px rgba(0,229,255,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  border-radius:4px;
+}
+.btn-primary:hover{box-shadow:0 0 34px rgba(0,229,255,.6);transform:translateY(-2px)}
+.btn-ghost{
+  background:rgba(0,229,255,.06);color:var(--cyan);border-color:rgba(0,229,255,.4);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  border-radius:4px;
+}
+.btn-ghost:hover{background:rgba(0,229,255,.14);box-shadow:0 0 20px rgba(0,229,255,.3);transform:translateY(-2px)}
+.btn-soft{background:var(--glass);border-color:var(--line-soft);color:var(--text)}
+.btn-soft:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-sm{padding:8px 14px;font-size:.88rem}
+.btn-danger{background:rgba(255,92,122,.1);border-color:rgba(255,92,122,.45);color:var(--bad)}
+.btn-danger:hover{background:rgba(255,92,122,.2);box-shadow:0 0 16px rgba(255,92,122,.3)}
+.btn-wa{background:rgba(43,217,163,.1);border-color:rgba(43,217,163,.45);color:var(--ok)}
+.btn-wa:hover{background:rgba(43,217,163,.2);box-shadow:0 0 16px rgba(43,217,163,.3)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none !important;box-shadow:none !important}
+
+/* ---------- panels / sections ---------- */
+.panel{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.panel::before{
+  content:"";position:absolute;top:0;left:18px;right:18px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,229,255,.5),transparent);
+}
+section{padding:64px 0}
+.sec-kick{
+  font-family:var(--brand);font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--cyan);display:inline-flex;align-items:center;gap:10px;margin-bottom:10px;
+}
+.sec-kick::before{content:"◢";color:var(--blue)}
+.sec-title{font-family:var(--disp);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;letter-spacing:.02em}
+.sec-sub{color:var(--muted);max-width:640px;margin-top:10px}
+.sec-head{margin-bottom:30px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+
+/* ---------- hero ---------- */
+.hero{padding:70px 0 50px;position:relative;overflow:hidden}
+.hero .scanline{
+  position:absolute;left:0;right:0;height:120px;top:-140px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(0,229,255,.05),transparent);
+  animation:scan 9s linear infinite;
+}
+@keyframes scan{to{transform:translateY(130vh)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-kick{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--brand);font-size:.72rem;
+  letter-spacing:.34em;color:var(--cyan);text-transform:uppercase;
+  border:1px solid var(--line);background:var(--glass-soft);padding:7px 14px;border-radius:999px;margin-bottom:20px;
+}
+.hero-kick .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1.hero-title{
+  font-family:var(--disp);font-weight:700;font-size:clamp(2.3rem,5.4vw,4rem);
+  line-height:1.04;letter-spacing:.015em;text-transform:uppercase;
+}
+h1.hero-title .hl{color:var(--cyan);text-shadow:0 0 26px rgba(0,229,255,.55)}
+.hero-sub{color:var(--muted);font-size:1.06rem;max-width:520px;margin:18px 0 26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hchip{
+  display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;
+  color:var(--muted);border:1px solid var(--line-soft);background:var(--glass-soft);
+  padding:7px 13px;border-radius:8px;
+}
+.hchip b{color:var(--cyan);font-family:var(--brand);font-size:.75rem;letter-spacing:.08em}
+.hchip .live{color:var(--ok)}
+/* hero art */
+.hero-art{position:relative;min-height:420px;display:flex;align-items:center;justify-content:center}
+.orbit{
+  position:absolute;width:430px;height:430px;border:1px dashed rgba(0,229,255,.25);border-radius:50%;
+  animation:spin 40s linear infinite;
+}
+.orbit.o2{width:330px;height:330px;animation-duration:28s;animation-direction:reverse;border-color:rgba(22,119,255,.3)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-art .core-glow{
+  position:absolute;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,255,.22),transparent 65%);
+  animation:breathe 5s ease-in-out infinite;
+}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.8}}
+.tile{
+  position:absolute;background:var(--glass);border:1px solid var(--line);border-radius:14px;
+  backdrop-filter:blur(10px);box-shadow:var(--shadow);padding:10px;
+  animation:float 7s ease-in-out infinite;
+}
+.tile svg{width:100%;height:auto}
+.tile.t1{width:290px;z-index:3;animation-delay:0s}
+.tile.t2{width:180px;top:2%;right:-2%;z-index:2;animation-delay:-2s}
+.tile.t3{width:170px;bottom:0;left:-4%;z-index:2;animation-delay:-4s}
+.tile.t4{width:150px;top:-4%;left:4%;z-index:1;animation-delay:-1s}
+.tile.t5{width:150px;bottom:4%;right:0;z-index:4;animation-delay:-5s}
+@keyframes float{50%{transform:translateY(-13px)}}
+.tile .t-tag{
+  position:absolute;top:-9px;left:10px;font-family:var(--brand);font-size:.58rem;letter-spacing:.22em;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04121a;font-weight:700;
+  padding:2px 8px;border-radius:4px;
+}
+
+/* ---------- ticker ---------- */
+.ticker{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:rgba(16,24,38,.5);overflow:hidden;padding:11px 0;position:relative;
+}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 46s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{
+  font-family:var(--disp);font-weight:600;letter-spacing:.14em;font-size:.86rem;
+  color:var(--muted);text-transform:uppercase;padding:0 18px;white-space:nowrap;
+}
+.ticker-track span i{color:var(--cyan);font-style:normal;margin-right:18px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- product cards ---------- */
+.grid-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.pcard{
+  background:var(--glass);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;position:relative;
+  transition:transform .25s,border-color .25s,box-shadow .3s;
+  backdrop-filter:blur(10px);
+}
+.pcard:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.55);box-shadow:0 22px 44px -20px rgba(0,229,255,.28)}
+.pcard .p-art{position:relative;background:radial-gradient(120% 100% at 50% 0%,rgba(22,119,255,.16),rgba(8,11,18,.4));border-bottom:1px solid var(--line-soft);overflow:hidden}
+.pcard .p-art svg{width:100%;height:auto;transition:transform .4s}
+.pcard:hover .p-art svg{transform:scale(1.05)}
+.p-flag{
+  position:absolute;top:10px;left:10px;font-family:var(--brand);font-size:.58rem;letter-spacing:.2em;font-weight:700;
+  background:rgba(8,11,18,.8);border:1px solid var(--line);color:var(--cyan);padding:3px 8px;border-radius:5px;
+}
+.p-flag.feat{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04121a;border:none;box-shadow:0 0 12px rgba(0,229,255,.5)}
+.p-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.p-cat{font-family:var(--brand);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.p-name{font-family:var(--disp);font-weight:700;font-size:1.22rem;line-height:1.15;letter-spacing:.02em}
+.p-desc{color:var(--muted);font-size:.85rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.55em}
+.p-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.p-price{font-family:var(--disp);font-weight:700;font-size:1.35rem;color:var(--cyan);text-shadow:0 0 14px rgba(0,229,255,.35)}
+.p-avail{font-size:.74rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.p-avail i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.p-avail.ok{color:var(--ok)}.p-avail.ok i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.p-avail.no{color:var(--warn)}.p-avail.no i{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.p-actions{display:flex;gap:8px;margin-top:6px}
+.p-actions .btn{flex:1;padding:9px 8px;font-size:.86rem}
+
+/* ---------- category cards ---------- */
+.grid-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.ccard{
+  --ac:var(--cyan);
+  background:var(--glass);border:1px solid var(--line-soft);border-radius:14px;
+  padding:24px 18px;text-align:left;transition:.25s;position:relative;overflow:hidden;
+  display:block;text-decoration:none !important;color:var(--text);
+}
+.ccard::after{content:"";position:absolute;inset:auto -30% -55% -30%;height:80%;background:radial-gradient(50% 60% at 50% 100%,var(--acg,rgba(0,229,255,.18)),transparent 70%);opacity:0;transition:.3s}
+.ccard:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 18px 36px -18px var(--ac)}
+.ccard:hover::after{opacity:1}
+.ccard .c-icon{width:52px;height:52px;margin-bottom:14px;filter:drop-shadow(0 0 10px var(--ac))}
+.ccard h3{font-family:var(--disp);font-size:1.18rem;font-weight:700;letter-spacing:.02em}
+.ccard .c-count{color:var(--muted);font-size:.82rem;margin-top:3px}
+.ccard .c-go{margin-top:12px;font-family:var(--brand);font-size:.66rem;letter-spacing:.24em;color:var(--ac);display:inline-flex;gap:6px;align-items:center}
+.ccard:hover .c-go{gap:10px}
+.ccard .c-go{transition:gap .2s}
+
+/* ---------- benefits ---------- */
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.benefit{
+  display:flex;gap:18px;align-items:flex-start;padding:24px;
+  background:var(--glass);border:1px solid var(--line-soft);border-radius:14px;transition:.25s;
+}
+.benefit:hover{border-color:var(--line);transform:translateY(-3px)}
+.benefit .b-num{
+  font-family:var(--brand);font-weight:900;font-size:1.5rem;color:transparent;
+  -webkit-text-stroke:1px var(--cyan);line-height:1;flex-shrink:0;opacity:.9;
+}
+.benefit h3{font-family:var(--disp);font-size:1.2rem;font-weight:700;margin-bottom:5px}
+.benefit p{color:var(--muted);font-size:.9rem}
+
+/* ---------- enquiry strip / contact ---------- */
+.enq-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:0;overflow:hidden}
+.enq-left{padding:40px}
+.enq-right{
+  border-left:1px solid var(--line);padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px;
+  background:radial-gradient(120% 120% at 100% 0%,rgba(0,229,255,.12),transparent 55%);
+}
+.steps{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;gap:12px;color:var(--muted);font-size:.94rem;align-items:flex-start}
+.steps .s-n{
+  font-family:var(--brand);font-size:.72rem;font-weight:700;color:#04121a;flex-shrink:0;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));width:24px;height:24px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.contact-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:rgba(10,15,24,.85);margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;padding:52px 0 30px}
+.foot-brand p{color:var(--muted);font-size:.88rem;margin-top:14px;max-width:320px}
+.foot-h{font-family:var(--brand);font-size:.72rem;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase;margin-bottom:16px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-links a{color:var(--muted);font-size:.92rem}
+.foot-links a:hover{color:var(--cyan)}
+.foot-bottom{
+  border-top:1px solid var(--line-soft);padding:18px 0;display:flex;flex-wrap:wrap;gap:10px;
+  align-items:center;justify-content:space-between;color:var(--muted);font-size:.82rem;
+}
+.foot-bottom .fbtns{display:flex;gap:10px;flex-wrap:wrap}
+.foot-bottom button,.foot-bottom a.mini{
+  background:none;border:1px solid var(--line-soft);color:var(--muted);border-radius:6px;
+  padding:5px 12px;font-size:.76rem;font-weight:700;transition:.2s;
+}
+.foot-bottom button:hover,.foot-bottom a.mini:hover{color:var(--bad);border-color:rgba(255,92,122,.5)}
+
+/* ---------- catalog toolbar ---------- */
+.toolbar{padding:20px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;margin-bottom:24px}
+.f-field label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.f-field input,.f-field select,.f-field textarea{
+  width:100%;background:rgba(8,11,18,.7);border:1px solid var(--line-soft);border-radius:8px;
+  padding:10px 12px;transition:border-color .2s,box-shadow .2s;
+}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{
+  outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.14);
+}
+.f-field select option{background:var(--bg2)}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{
+  border:1px solid var(--line-soft);background:var(--glass-soft);color:var(--muted);
+  padding:8px 16px;border-radius:999px;font-weight:700;font-size:.85rem;transition:.2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.chip:hover{color:var(--cyan);border-color:var(--line)}
+.chip.on{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#04121a;border-color:transparent;box-shadow:0 0 16px rgba(0,229,255,.4)}
+.chip .n{font-size:.72rem;opacity:.75}
+.count-line{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.count-line b{color:var(--cyan)}
+.loadmore-wrap{text-align:center;margin-top:34px}
+.empty-state{text-align:center;padding:70px 20px;border:1px dashed var(--line-soft);border-radius:16px}
+.empty-state svg{width:90px;height:90px;margin:0 auto 18px;opacity:.8}
+.empty-state h3{font-family:var(--disp);font-size:1.4rem;margin-bottom:8px}
+.empty-state p{color:var(--muted);margin-bottom:20px}
+
+/* ---------- page header ---------- */
+.page-hero{padding:46px 0 8px}
+.crumbs{font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.crumbs b{color:var(--cyan)}
+
+/* ---------- cart ---------- */
+.cart-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
+.cart-item{
+  display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:16px;
+  background:var(--glass);border:1px solid var(--line-soft);border-radius:12px;margin-bottom:12px;align-items:center;
+  transition:border-color .2s;
+}
+.cart-item:hover{border-color:var(--line)}
+.cart-item .ci-art{border-radius:10px;overflow:hidden;border:1px solid var(--line-soft);background:rgba(8,11,18,.5)}
+.ci-name{font-family:var(--disp);font-weight:700;font-size:1.1rem}
+.ci-cat{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:800;font-family:var(--brand)}
+.ci-price{color:var(--cyan);font-weight:800;margin-top:2px}
+.qty-ctl{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:rgba(8,11,18,.6)}
+.qty-ctl button{
+  width:36px;height:36px;background:none;border:none;color:var(--cyan);font-size:1.15rem;font-weight:800;transition:.15s;
+}
+.qty-ctl button:hover{background:rgba(0,229,255,.12)}
+.qty-ctl .qv{min-width:40px;text-align:center;font-weight:800;font-family:var(--disp);font-size:1.05rem}
+.ci-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ci-total{font-family:var(--disp);font-weight:700;font-size:1.15rem;color:var(--text)}
+.rm-btn{background:none;border:none;color:var(--muted);font-size:.8rem;font-weight:700;display:inline-flex;gap:6px;align-items:center;transition:.2s;padding:4px}
+.rm-btn:hover{color:var(--bad)}
+.summary{padding:26px;position:sticky;top:92px}
+.sum-row{display:flex;justify-content:space-between;padding:9px 0;color:var(--muted);font-size:.95rem}
+.sum-row.total{border-top:1px solid var(--line);margin-top:10px;padding-top:16px;color:var(--text);font-weight:800;font-size:1.1rem}
+.sum-row.total b{font-family:var(--disp);font-size:1.6rem;color:var(--cyan);text-shadow:0 0 16px rgba(0,229,255,.4)}
+.notice{
+  display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);
+  border:1px solid var(--line-soft);background:rgba(8,11,18,.55);border-left:3px solid var(--cyan);
+  border-radius:8px;padding:12px 14px;margin-top:16px;
+}
+.notice.warnbox{border-left-color:var(--warn)}
+
+/* ---------- forms ---------- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.f-err{color:var(--bad);font-size:.78rem;font-weight:700;margin-top:5px;display:none}
+.f-field.invalid input,.f-field.invalid select,.f-field.invalid textarea{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,92,122,.12)}
+.f-field.invalid .f-err{display:block}
+.form-panel{padding:30px}
+.form-title{font-family:var(--disp);font-weight:700;font-size:1.4rem;margin-bottom:4px}
+.po-item{
+  display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;
+  border:1px solid var(--line-soft);background:rgba(8,11,18,.5);border-radius:10px;padding:12px 14px;margin-bottom:10px;
+}
+.po-item .pon{font-weight:800;font-family:var(--disp);font-size:1.02rem}
+.po-item .pop{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.po-item input[type=number]{width:64px;background:rgba(8,11,18,.7);border:1px solid var(--line-soft);border-radius:7px;padding:7px 8px;text-align:center;font-weight:800}
+
+/* ---------- success ---------- */
+.success-box{padding:44px;text-align:center}
+.success-box .s-ico{
+  width:76px;height:76px;margin:0 auto 20px;border-radius:50%;
+  background:rgba(43,217,163,.12);border:1px solid rgba(43,217,163,.5);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(43,217,163,.25);
+}
+.order-id{
+  font-family:var(--brand);font-weight:700;font-size:1.25rem;letter-spacing:.1em;color:var(--cyan);
+  border:1px dashed rgba(0,229,255,.5);background:rgba(0,229,255,.06);
+  display:inline-block;padding:10px 22px;border-radius:8px;margin:14px 0;text-shadow:0 0 14px rgba(0,229,255,.5);
+}
+
+/* ---------- admin ---------- */
+.admin-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat{padding:22px;display:flex;flex-direction:column;gap:6px}
+.stat .s-lab{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:800;font-family:var(--brand)}
+.stat .s-val{font-family:var(--disp);font-weight:700;font-size:2.3rem;color:var(--cyan);text-shadow:0 0 18px rgba(0,229,255,.4);line-height:1}
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line-soft)}
+table.tbl{width:100%;border-collapse:collapse;min-width:640px;background:var(--glass-soft)}
+.tbl th{
+  text-align:left;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);
+  font-family:var(--brand);padding:13px 14px;border-bottom:1px solid var(--line);background:rgba(8,11,18,.5);white-space:nowrap;
+}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line-soft);font-size:.9rem;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(0,229,255,.04)}
+.tbl .num{font-family:var(--disp);font-weight:700;color:var(--cyan)}
+.status-pill{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;display:inline-block}
+.st-pending{background:rgba(255,194,77,.14);color:var(--warn);border:1px solid rgba(255,194,77,.4)}
+.st-reviewed{background:rgba(43,217,163,.14);color:var(--ok);border:1px solid rgba(43,217,163,.4)}
+.st-cancelled{background:rgba(255,92,122,.14);color:var(--bad);border:1px solid rgba(255,92,122,.4)}
+.tbl select,.tbl input[type=text],.tbl input[type=number]{
+  background:rgba(8,11,18,.7);border:1px solid var(--line-soft);border-radius:7px;padding:7px 9px;color:var(--text);font-size:.86rem;
+}
+.icon-btn{
+  background:rgba(0,229,255,.08);border:1px solid var(--line);color:var(--cyan);
+  width:32px;height:32px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;transition:.2s;font-size:.9rem;
+}
+.icon-btn:hover{background:rgba(0,229,255,.2);box-shadow:0 0 10px rgba(0,229,255,.35)}
+.icon-btn.dngr{color:var(--bad);border-color:rgba(255,92,122,.4);background:rgba(255,92,122,.08)}
+.icon-btn.dngr:hover{background:rgba(255,92,122,.2);box-shadow:0 0 10px rgba(255,92,122,.3)}
+.adm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.adm-tab{
+  border:1px solid var(--line-soft);background:var(--glass-soft);color:var(--muted);
+  padding:9px 18px;border-radius:8px;font-weight:800;font-size:.88rem;font-family:var(--disp);letter-spacing:.04em;transition:.2s;
+}
+.adm-tab.on{color:#04121a;background:linear-gradient(135deg,var(--cyan),var(--blue));border-color:transparent;box-shadow:0 0 16px rgba(0,229,255,.4)}
+details.guide{background:var(--glass);border:1px solid var(--line-soft);border-radius:12px;padding:18px 20px;margin-top:24px}
+details.guide summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size:1.1rem;color:var(--cyan)}
+details.guide ol{margin:14px 0 0 20px;color:var(--muted);display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+details.guide code{background:rgba(0,229,255,.1);color:var(--cyan);padding:1px 7px;border-radius:5px;font-size:.85em}
+
+/* ---------- modal ---------- */
+.modal-ov{
+  position:fixed;inset:0;background:rgba(4,7,12,.78);backdrop-filter:blur(6px);
+  z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;
+  animation:fadeIn .2s ease;
+}
+@keyframes fadeIn{from{opacity:0}}
+.modal{
+  width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding:28px;
+  animation:pop .25s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.modal h3{font-family:var(--disp);font-size:1.4rem;font-weight:700;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal .x{background:none;border:none;color:var(--muted);font-size:1.5rem;line-height:1;padding:4px}
+.modal .x:hover{color:var(--bad)}
+.modal .m-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;font-size:.92rem}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{word-break:break-word}
+
+/* ---------- toast ---------- */
+.toast-wrap{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(92vw,420px)}
+.toast{
+  background:rgba(16,24,38,.95);border:1px solid var(--line);border-left:4px solid var(--cyan);
+  color:var(--text);padding:13px 20px;border-radius:10px;font-weight:700;font-size:.9rem;
+  box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 20px rgba(0,229,255,.15);
+  animation:toastIn .3s cubic-bezier(.2,1.3,.4,1);text-align:center;width:100%;
+}
+.toast.err{border-left-color:var(--bad)}
+.toast.okk{border-left-color:var(--ok)}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- storage warning ---------- */
+.storage-warn{
+  background:rgba(255,194,77,.12);border:1px solid rgba(255,194,77,.5);color:var(--warn);
+  padding:12px 20px;font-size:.86rem;font-weight:700;text-align:center;
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .grid-cats{grid-template-columns:repeat(3,1fr)}
+  .toolbar{grid-template-columns:1fr 1fr 1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:960px){
+  .main-nav,.head-tools .lang-btn span.lt{display:none}
+  .burger{display:flex}
+  .mobile-nav.open{display:flex}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{min-height:380px;margin-top:10px}
+  .cart-layout{grid-template-columns:1fr}
+  .summary{position:static}
+  .enq-panel{grid-template-columns:1fr}
+  .enq-right{border-left:none;border-top:1px solid var(--line)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  section{padding:46px 0}
+  .grid-cats{grid-template-columns:repeat(2,1fr)}
+  .benefits{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .toolbar{grid-template-columns:1fr 1fr}
+  .grid-products{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+  .p-body{padding:12px}
+  .p-name{font-size:1.05rem}
+  .p-price{font-size:1.15rem}
+  .p-actions{flex-direction:column}
+  .cart-item{grid-template-columns:80px 1fr}
+  .ci-right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+  .hero-art .orbit{width:320px;height:320px}
+  .hero-art .orbit.o2{width:240px;height:240px}
+  .tile.t1{width:220px}
+  .tile.t2{width:140px}
+  .tile.t3{width:130px}
+  .tile.t4{width:115px}
+  .tile.t5{width:115px}
+  .foot-grid{grid-template-columns:1fr}
+  .po-item{grid-template-columns:1fr auto;grid-template-rows:auto auto}
+  .head-in{height:60px}
+  .kv{grid-template-columns:1fr}
+}
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to content</a>
+
+<div class="demo-strip" data-i18n="demoStrip"></div>
+<div class="storage-warn" id="storageWarn" hidden></div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#/" aria-label="Decode YT — home">
+      <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="Decode YT logo">
+        <defs>
+          <linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#1677FF"/>
+          </linearGradient>
+          <linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(0,229,255,.35)"/><stop offset="1" stop-color="rgba(22,119,255,.05)"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 3 57 17v30L32 61 7 47V17Z" fill="#0B1220" stroke="url(#lgA)" stroke-width="3"/>
+        <path d="M32 8 52 19.5v25L32 56 12 44.5v-25Z" fill="url(#lgB)" opacity=".5"/>
+        <path fill-rule="evenodd" d="M24 19h9a13 13 0 0 1 0 26h-9Zm7 6.5v13h2a6.5 6.5 0 0 0 0-13Z" fill="url(#lgA)"/>
+        <path d="M20 50 44 14" stroke="#00E5FF" stroke-width="1.6" opacity=".45"/>
+        <circle cx="47" cy="17" r="2.4" fill="#00E5FF"/>
+      </svg>
+      <span class="brand-word"><span class="bw1">DECODE</span><br><span class="bw2">YT&nbsp;GAMING</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <a href="#/" data-route="home" data-i18n="navHome"></a>
+      <a href="#/products" data-route="products" data-i18n="navProducts"></a>
+      <a href="#/categories" data-route="categories" data-i18n="navCategories"></a>
+      <a href="#/booking" data-route="booking" data-i18n="navBooking"></a>
+      <a href="#/preorder" data-route="preorder" data-i18n="navPreorder"></a>
+      <a href="#/admin" data-route="admin" data-i18n="navAdmin"></a>
+    </nav>
+
+    <div class="head-tools">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language"></button>
+      <a class="cart-btn" href="#/cart" data-route="cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span data-i18n="navCart"></span>
+        <span class="cart-badge" id="cartBadge" aria-live="polite">0</span>
+      </a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="#/" data-route="home" data-i18n="navHome"></a>
+    <a href="#/products" data-route="products" data-i18n="navProducts"></a>
+    <a href="#/categories" data-route="categories" data-i18n="navCategories"></a>
+    <a href="#/booking" data-route="booking" data-i18n="navBooking"></a>
+    <a href="#/preorder" data-route="preorder" data-i18n="navPreorder"></a>
+    <a href="#/cart" data-route="cart" data-i18n="navCart"></a>
+    <a href="#/admin" data-route="admin" data-i18n="navAdmin"></a>
+  </nav>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#/" aria-label="Decode YT — home">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 3 57 17v30L32 61 7 47V17Z" fill="#0B1220" stroke="url(#lgA)" stroke-width="3"/>
+            <path fill-rule="evenodd" d="M24 19h9a13 13 0 0 1 0 26h-9Zm7 6.5v13h2a6.5 6.5 0 0 0 0-13Z" fill="url(#lgA)"/>
+          </svg>
+          <span class="brand-word"><span class="bw1">DECODE</span><br><span class="bw2">YT&nbsp;GAMING</span></span>
+        </a>
+        <p data-i18n="footAbout"></p>
+        <div class="contact-row">
+          <a class="btn btn-soft btn-sm" href="tel:+919838946699">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 98389 46699
+          </a>
+          <a class="btn btn-soft btn-sm" href="mailto:decodexyt@gmail.com">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            decodexyt@gmail.com
+          </a>
+          <a class="btn btn-wa btn-sm" id="waBtnFoot" href="#" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3 0-.2 0-.3-.1-.5l-.7-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.2 2.2-.5 3.6a11 11 0 0 0 4.3 4.4c1.5.8 2.6 1 3.5.7.6-.2 1.4-.7 1.6-1.4.2-.6.2-1.2.1-1.3 0-.2-.2-.2-.4-.3Z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-i18n="footNav"></div>
+        <ul class="foot-links">
+          <li><a href="#/" data-i18n="navHome"></a></li>
+          <li><a href="#/products" data-i18n="navProducts"></a></li>
+          <li><a href="#/categories" data-i18n="navCategories"></a></li>
+          <li><a href="#/cart" data-i18n="navCart"></a></li>
+          <li><a href="#/preorder" data-i18n="navPreorder"></a></li>
+          <li><a href="#/booking" data-i18n="navBooking"></a></li>
+          <li><a href="#/admin" data-i18n="navAdmin"></a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-h" data-i18n="footCategories"></div>
+        <ul class="foot-links" id="footCats"></ul>
+        <div class="foot-h" style="margin-top:22px" data-i18n="footContact"></div>
+        <ul class="foot-links">
+          <li style="color:var(--muted);font-size:.92rem">Decode YT · India</li>
+          <li><a href="tel:+919838946699">+91 98389 46699</a></li>
+          <li><a href="mailto:decodexyt@gmail.com">decodexyt@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Decode YT · <span data-i18n="footDemo"></span></span>
+      <span class="fbtns">
+        <button type="button" id="clearDataBtn" data-i18n="clearData"></button>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
+<div id="modalRoot"></div>
+
+<script>
+"use strict";
+/* ==========================================================
+   DECODE YT — single-file demo store
+   All data is fictional. All orders/enquiries are stored in
+   this browser's localStorage only. No server is involved.
+   ========================================================== */
+
+/* ---------------- utils ---------------- */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr = n => "₹" + Number(n||0).toLocaleString("en-IN");
+const clampQty = q => Math.max(1, Math.min(99, Math.floor(Number(q)||1)));
+const uid = p => p + "-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+const debounce = (fn, ms=220) => { let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), ms); }; };
+const todayStr = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtDT = ts => { try{ return new Date(ts).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}); }catch(e){ return String(ts);} };
+
+/* ---------------- storage (graceful) ---------------- */
+const Store = (() => {
+  let ok = true;
+  try { const k="__dyt_test__"; localStorage.setItem(k,"1"); localStorage.removeItem(k); }
+  catch(e){ ok = false; }
+  return {
+    ok,
+    get(key, fallback){
+      if(!ok) return fallback;
+      try{
+        const raw = localStorage.getItem(key);
+        if(raw === null) return fallback;
+        return JSON.parse(raw);
+      }catch(e){ return fallback; }
+    },
+    set(key, val){
+      if(!ok) return false;
+      try{ localStorage.setItem(key, JSON.stringify(val)); return true; }catch(e){ return false; }
+    },
+    remove(key){ if(!ok) return; try{ localStorage.removeItem(key); }catch(e){} }
+  };
+})();
+const K = { cart:"decodeyt_cart", products:"decodeyt_products", orders:"decodeyt_orders",
+            enquiries:"decodeyt_enquiries", lang:"decodeyt_lang" };
+
+/* ---------------- i18n ---------------- */
+const I18N = {
+en:{
+  demoStrip:"⚠ Demo store — all products are fictional. Orders & enquiries are saved on this device only.",
+  navHome:"Home", navProducts:"Products", navCategories:"Categories", navBooking:"Booking Enquiry",
+  navPreorder:"Pre-order", navCart:"Cart", navAdmin:"Demo Admin",
+  heroKick:"Demo Gaming Store · India",
+  heroTitleA:"Upgrade Your", heroTitleB:"Gaming Setup",
+  heroSub:"Explore gaming accessories, controllers, and fictional games at Decode YT.",
+  btnBrowse:"Browse Products", btnBook:"Book an Enquiry",
+  chipProducts:"Demo Products", chipInr:"INR Pricing", chipLang:"हिंदी + English", chipCart:"Local Demo Cart",
+  pingLabel:"PING",
+  featured:"Featured Gear", featuredSub:"A curated drop from the 100-product demo catalog.",
+  viewAll:"View all 100 products",
+  cats:"Shop by Category", catsSub:"Five demo categories — every item is a fictional illustration.",
+  prodsInCat:"products", browse:"Browse",
+  benefitsTitle:"Built for Demo Shopping", benefitsSub:"Real website features — no invented claims.",
+  bn1t:"Easy Product Browsing", bn1d:"Search, filter by category and price, sort, and paginate through all 100 demo products.",
+  bn2t:"INR Pricing", bn2d:"Every fictional product is priced in Indian Rupees (₹) with Indian number formatting.",
+  bn3t:"Hindi + English", bn3d:"One tap switches the whole interface between English and हिंदी. Your cart stays intact.",
+  bn4t:"Local Demo Cart", bn4d:"Cart, pre-orders and enquiries persist in this browser via localStorage — nothing leaves your device.",
+  enqTitle:"Planning a gaming setup?", enqSub:"Submit a demo booking enquiry about any product or category. Enquiries are stored locally for demonstration.",
+  step1:"Pick a product or category you like.", step2:"Choose a preferred date & time.", step3:"Get a local enquiry ID instantly.",
+  enqCta:"Submit Booking Enquiry", orCall:"Or reach Decode YT directly:",
+  searchPh:"Search products… e.g. NeonStrike",
+  fCategory:"Category", fMin:"Min ₹", fMax:"Max ₹", fSort:"Sort by",
+  allCats:"All", sortFeatured:"Featured first", sortPriceAsc:"Price: Low → High", sortPriceDesc:"Price: High → Low", sortName:"Name: A → Z",
+  clearFilters:"Clear Filters", showing:"Showing", of:"of", productsWord:"products",
+  loadMore:"Load More Products", noResults:"No products match your filters.", noResultsSub:"Try a different search term, widen the price range, or clear the filters.",
+  inStock:"Demo available", outStock:"Demo out of stock", featuredTag:"Featured", demoTag:"Demo",
+  addToCart:"Add to Cart", preorder:"Pre-order",
+  addedToCart:"Added to cart:", removedFromCart:"Removed from cart",
+  cartTitle:"Your Demo Cart", cartSub:"Stored in this browser only — refresh-safe via localStorage.",
+  cartEmpty:"Your cart is empty", cartEmptySub:"Load up on fictional gaming gear — it costs nothing.",
+  goShopping:"Continue Shopping", clearCart:"Clear Cart", proceed:"Proceed to Demo Pre-order",
+  subtotal:"Subtotal", total:"Total", itemCount:"items",
+  cartCleared:"Cart cleared",
+  poTitle:"Demo Pre-order", poSub:"Fill your details. This is a demo form — the order is saved on this device only.",
+  yourItems:"Selected Products", noItems:"No products selected. Add items to your cart first.",
+  fName:"Customer Name", fPhone:"Phone Number", fEmail:"Email Address",
+  fAddress:"Delivery Address", fCity:"City", fState:"State", fPin:"PIN Code", fNotes:"Additional Notes (optional)",
+  phName:"e.g. Rahul Sharma", phPhone:"10-digit mobile number", phEmail:"you@example.com",
+  phAddress:"House no, street, area", phCity:"e.g. Lucknow", phState:"e.g. Uttar Pradesh", phPin:"6-digit PIN", phNotes:"Anything we should know (demo)",
+  qty:"Qty", remove:"Remove",
+  orderSummary:"Order Summary", submitOrder:"Place Demo Pre-order",
+  vName:"Please enter your name.", vPhone:"Enter a valid Indian mobile number (10 digits, starts with 6–9).",
+  vEmail:"Enter a valid email address.", vAddress:"Please enter a delivery address.", vCity:"Please enter your city.",
+  vState:"Please enter your state.", vPin:"Enter a valid 6-digit PIN code.", vItems:"Add at least one product to pre-order.",
+  orderPlaced:"Demo Pre-order Saved!", yourOrderId:"Your Demo Order ID",
+  orderNotice:"Demo order saved on this device only. No real order has been sent or paid for.",
+  orderSavedTo:"Status: Pending Demo Review · You can view or update it in the Demo Admin panel.",
+  viewAdmin:"Open Demo Admin", backHome:"Back to Home",
+  bkTitle:"Booking Enquiry", bkSub:"Ask about a product, a full gaming setup, or a reservation. Stored on this device only.",
+  bkType:"Enquiry Type", bkInterest:"Product / Category of Interest", bkDate:"Preferred Date", bkTime:"Preferred Time", bkMsg:"Message",
+  etProduct:"Product enquiry", etSetup:"Gaming setup enquiry", etReserve:"Product reservation enquiry", etGeneral:"General gaming enquiry",
+  phInterest:"e.g. CyberPulse K2 or Gaming Keyboard", phMsg:"Tell us what you need (demo)…",
+  vType:"Please choose an enquiry type.", vInterest:"Please tell us which product or category.",
+  vDate:"Please choose a date (today or later).", vTime:"Please choose a preferred time.",
+  bkPlaced:"Enquiry Saved!", yourEnqId:"Your Enquiry ID",
+  enqNotice:"This demo enquiry is stored on this device only.",
+  submitEnq:"Submit Enquiry",
+  admTitle:"Local Demo Admin", admSub:"Public demo panel — it manages only the data saved in THIS browser. It cannot see orders from other devices and is not a real business backend.",
+  stProducts:"Products", stOrders:"Demo Pre-orders", stEnquiries:"Demo Enquiries", stCart:"Cart Items",
+  tabProducts:"Products", tabOrders:"Orders", tabEnquiries:"Enquiries",
+  addProduct:"+ Add Product", resetProducts:"Reset to Original 100", confirmReset:"Reset ALL product edits and restore the original 100 demo products?",
+  confirmDelete:"Delete this item? This cannot be undone (it only affects this browser).",
+  thId:"ID", thProduct:"Product", thCat:"Category", thPrice:"Price", thAvail:"Available", thFeat:"Featured", thAct:"Actions",
+  thOrder:"Order", thDate:"Date", thCustomer:"Customer", thItems:"Items", thTotal:"Total", thStatus:"Status",
+  thEnq:"Enquiry", thType:"Type", thContact:"Contact", thWhen:"Preferred",
+  stPending:"Pending Demo Review", stReviewed:"Reviewed", stCancelled:"Cancelled",
+  markReviewed:"Mark reviewed", unmarkReviewed:"Unmark", view:"View", del:"Delete",
+  editProduct:"Edit Product", addProductTitle:"Add Product",
+  pName:"Product Name", pPrice:"Price (₹)", pDesc:"Short Description", pStyle:"Illustration Style", pAvail:"Demo available", pFeat:"Featured on homepage",
+  save:"Save", cancel:"Cancel", vPName:"Product name is required.", vPPrice:"Enter a price greater than 0.",
+  productSaved:"Product saved to this browser.", productAdded:"Product added to the demo catalog.", productDeleted:"Product deleted.",
+  productsReset:"Catalog restored to the original 100 demo products.",
+  enqDetails:"Enquiry Details", noOrders:"No demo orders yet — place one from the cart.", noEnqs:"No enquiries yet — submit one from the Booking Enquiry page.",
+  dataCleared:"All local demo data cleared (cart, orders, enquiries, product edits).",
+  clearData:"Clear Demo Data", confirmClear:"Clear ALL locally saved demo data (cart, orders, enquiries, product edits)? Your language preference is kept.", confirmClearCart:"Remove all items from the demo cart?",
+  footAbout:"Decode YT is a demo gaming store showcasing 100 fictional products with a local demo cart, pre-orders and booking enquiries. Built for demonstration — not a real shop.",
+  footNav:"Navigate", footCategories:"Categories", footContact:"Contact (Demo)", footDemo:"Fictional demo store. Not a real business.",
+  storageWarn:"⚠ localStorage is unavailable in this browser — browsing works, but cart/orders cannot be saved.",
+  catMouse:"Gaming Mouse", catKeyboard:"Gaming Keyboard", catHeadset:"Gaming Headset", catController:"Gaming Controller", catGames:"Gaming Games",
+  langName:"हिंदी",
+  waMsg:"Hi Decode YT! I have a gaming product enquiry from the demo website."
+},
+hi:{
+  demoStrip:"⚠ डेमो स्टोर — सभी प्रोडक्ट काल्पनिक हैं। ऑर्डर और पूछताछ केवल इसी डिवाइस पर सेव होते हैं।",
+  navHome:"होम", navProducts:"प्रोडक्ट्स", navCategories:"श्रेणियाँ", navBooking:"बुकिंग पूछताछ",
+  navPreorder:"प्री-ऑर्डर", navCart:"कार्ट", navAdmin:"डेमो एडमिन",
+  heroKick:"डेमो गेमिंग स्टोर · भारत",
+  heroTitleA:"अपना गेमिंग सेटअप", heroTitleB:"अपग्रेड करें",
+  heroSub:"Decode YT पर गेमिंग एक्सेसरीज़, कंट्रोलर और काल्पनिक गेम्स एक्सप्लोर करें।",
+  btnBrowse:"प्रोडक्ट्स देखें", btnBook:"पूछताछ बुक करें",
+  chipProducts:"डेमो प्रोडक्ट्स", chipInr:"₹ INR प्राइसिंग", chipLang:"हिंदी + English", chipCart:"लोकल डेमो कार्ट",
+  pingLabel:"पिंग",
+  featured:"फीचर्ड गियर", featuredSub:"100-प्रोडक्ट डेमो कैटलॉग में से चुनिंदा प्रोडक्ट्स।",
+  viewAll:"सभी 100 प्रोडक्ट्स देखें",
+  cats:"श्रेणी के अनुसार खरीदें", catsSub:"पाँच डेमो श्रेणियाँ — हर आइटम एक काल्पनिक इलस्ट्रेशन है।",
+  prodsInCat:"प्रोडक्ट्स", browse:"ब्राउज़ करें",
+  benefitsTitle:"डेमो शॉपिंग के लिए तैयार", benefitsSub:"असली वेबसाइट फीचर्स — कोई बना-बनाया दावा नहीं।",
+  bn1t:"आसान प्रोडक्ट ब्राउज़िंग", bn1d:"सर्च करें, श्रेणी और कीमत से फ़िल्टर करें, सॉर्ट करें और सभी 100 डेमो प्रोडक्ट्स देखें।",
+  bn2t:"INR प्राइसिंग", bn2d:"हर काल्पनिक प्रोडक्ट भारतीय रुपये (₹) में भारतीय फॉर्मेट के साथ दिखाया गया है।",
+  bn3t:"हिंदी + अंग्रेज़ी", bn3d:"एक टैप में पूरी वेबसाइट English और हिंदी के बीच बदल जाती है। आपका कार्ट सुरक्षित रहता है।",
+  bn4t:"लोकल डेमो कार्ट", bn4d:"कार्ट, प्री-ऑर्डर और पूछताछ localStorage से इसी ब्राउज़र में सेव रहते हैं — कुछ भी डिवाइस से बाहर नहीं जाता।",
+  enqTitle:"गेमिंग सेटअप प्लान कर रहे हैं?", enqSub:"किसी भी प्रोडक्ट या श्रेणी के बारे में डेमो बुकिंग पूछताछ भेजें। पूछताछ डेमो के लिए लोकली सेव होती है।",
+  step1:"पसंदीदा प्रोडक्ट या श्रेणी चुनें।", step2:"सुविधाजनक तारीख और समय चुनें।", step3:"तुरंत लोकल पूछताछ ID पाएँ।",
+  enqCta:"बुकिंग पूछताछ भेजें", orCall:"या Decode YT से सीधे संपर्क करें:",
+  searchPh:"प्रोडक्ट खोजें… जैसे NeonStrike",
+  fCategory:"श्रेणी", fMin:"न्यूनतम ₹", fMax:"अधिकतम ₹", fSort:"क्रमबद्ध करें",
+  allCats:"सभी", sortFeatured:"फीचर्ड पहले", sortPriceAsc:"कीमत: कम → ज़्यादा", sortPriceDesc:"कीमत: ज़्यादा → कम", sortName:"नाम: A → Z",
+  clearFilters:"फ़िल्टर हटाएँ", showing:"दिखा रहे हैं", of:"में से", productsWord:"प्रोडक्ट्स",
+  loadMore:"और प्रोडक्ट्स देखें", noResults:"कोई प्रोडक्ट मैच नहीं हुआ।", noResultsSub:"अलग शब्द खोजें, कीमत सीमा बढ़ाएँ, या फ़िल्टर हटाएँ।",
+  inStock:"डेमो उपलब्ध", outStock:"डेमो स्टॉक में नहीं", featuredTag:"फीचर्ड", demoTag:"डेमो",
+  addToCart:"कार्ट में डालें", preorder:"प्री-ऑर्डर",
+  addedToCart:"कार्ट में जुड़ा:", removedFromCart:"कार्ट से हटाया गया",
+  cartTitle:"आपका डेमो कार्ट", cartSub:"केवल इसी ब्राउज़र में सेव — localStorage से रिफ्रेश के बाद भी सुरक्षित।",
+  cartEmpty:"आपका कार्ट खाली है", cartEmptySub:"काल्पनिक गेमिंग गियर जोड़ें — इसका कोई खर्च नहीं।",
+  goShopping:"खरीदारी जारी रखें", clearCart:"कार्ट खाली करें", proceed:"डेमो प्री-ऑर्डर करें",
+  subtotal:"सबटोटल", total:"कुल राशि", itemCount:"आइटम",
+  cartCleared:"कार्ट खाली कर दिया गया",
+  poTitle:"डेमो प्री-ऑर्डर", poSub:"अपनी जानकारी भरें। यह डेमो फॉर्म है — ऑर्डर केवल इसी डिवाइस पर सेव होगा।",
+  yourItems:"चुने हुए प्रोडक्ट्स", noItems:"कोई प्रोडक्ट नहीं चुना गया। पहले कार्ट में आइटम डालें।",
+  fName:"ग्राहक का नाम", fPhone:"फ़ोन नंबर", fEmail:"ईमेल",
+  fAddress:"डिलीवरी पता", fCity:"शहर", fState:"राज्य", fPin:"पिन कोड", fNotes:"अतिरिक्त नोट्स (वैकल्पिक)",
+  phName:"जैसे Rahul Sharma", phPhone:"10 अंकों का मोबाइल नंबर", phEmail:"you@example.com",
+  phAddress:"मकान नं., गली, इलाका", phCity:"जैसे Lucknow", phState:"जैसे Uttar Pradesh", phPin:"6 अंकों का पिन कोड", phNotes:"कुछ बताना चाहें (डेमो)",
+  qty:"मात्रा", remove:"हटाएँ",
+  orderSummary:"ऑर्डर सारांश", submitOrder:"डेमो प्री-ऑर्डर करें",
+  vName:"कृपया अपना नाम दर्ज करें।", vPhone:"मान्य भारतीय मोबाइल नंबर दर्ज करें (10 अंक, 6–9 से शुरू)।",
+  vEmail:"मान्य ईमेल दर्ज करें।", vAddress:"कृपया डिलीवरी पता दर्ज करें।", vCity:"कृपया शहर दर्ज करें।",
+  vState:"कृपया राज्य दर्ज करें।", vPin:"मान्य 6 अंकों का पिन कोड दर्ज करें।", vItems:"प्री-ऑर्डर के लिए कम से कम एक प्रोडक्ट जोड़ें।",
+  orderPlaced:"डेमो प्री-ऑर्डर सेव हो गया!", yourOrderId:"आपकी डेमो ऑर्डर ID",
+  orderNotice:"डेमो ऑर्डर केवल इसी डिवाइस पर सेव हुआ है। कोई असली ऑर्डर नहीं भेजा गया और कोई भुगतान नहीं हुआ।",
+  orderSavedTo:"स्थिति: Pending Demo Review · इसे डेमो एडमिन पैनल में देख सकते हैं।",
+  viewAdmin:"डेमो एडमिन खोलें", backHome:"होम पर जाएँ",
+  bkTitle:"बुकिंग पूछताछ", bkSub:"प्रोडक्ट, पूरे गेमिंग सेटअप या रिज़र्वेशन के बारे में पूछें। केवल इसी डिवाइस पर सेव होगा।",
+  bkType:"पूछताछ का प्रकार", bkInterest:"प्रोडक्ट / श्रेणी", bkDate:"पसंदीदा तारीख", bkTime:"पसंदीदा समय", bkMsg:"संदेश",
+  etProduct:"प्रोडक्ट पूछताछ", etSetup:"गेमिंग सेटअप पूछताछ", etReserve:"प्रोडक्ट रिज़र्वेशन पूछताछ", etGeneral:"सामान्य गेमिंग पूछताछ",
+  phInterest:"जैसे CyberPulse K2 या Gaming Keyboard", phMsg:"अपनी ज़रूरत बताएँ (डेमो)…",
+  vType:"कृपया पूछताछ का प्रकार चुनें।", vInterest:"कृपया प्रोडक्ट या श्रेणी बताएँ।",
+  vDate:"कृपया तारीख चुनें (आज या उसके बाद)।", vTime:"कृपया पसंदीदा समय चुनें।",
+  bkPlaced:"पूछताछ सेव हो गई!", yourEnqId:"आपकी पूछताछ ID",
+  enqNotice:"यह डेमो पूछताछ केवल इसी डिवाइस पर सेव की गई है।",
+  submitEnq:"पूछताछ भेजें",
+  admTitle:"लोकल डेमो एडमिन", admSub:"सार्वजनिक डेमो पैनल — यह केवल इसी ब्राउज़र में सेव डेटा मैनेज करता है। दूसरे डिवाइस के ऑर्डर यहाँ नहीं दिखते। यह असली बिज़नेस एडमिन नहीं है।",
+  stProducts:"प्रोडक्ट्स", stOrders:"डेमो प्री-ऑर्डर", stEnquiries:"डेमो पूछताछ", stCart:"कार्ट आइटम",
+  tabProducts:"प्रोडक्ट्स", tabOrders:"ऑर्डर", tabEnquiries:"पूछताछ",
+  addProduct:"+ प्रोडक्ट जोड़ें", resetProducts:"मूल 100 प्रोडक्ट्स रीसेट करें", confirmReset:"सभी प्रोडक्ट एडिट्स रीसेट करें और मूल 100 डेमो प्रोडक्ट्स वापस लाएँ?",
+  confirmDelete:"यह आइटम डिलीट करें? यह वापस नहीं हो सकता (केवल इसी ब्राउज़र पर असर होगा)।",
+  thId:"ID", thProduct:"प्रोडक्ट", thCat:"श्रेणी", thPrice:"कीमत", thAvail:"उपलब्ध", thFeat:"फीचर्ड", thAct:"एक्शन",
+  thOrder:"ऑर्डर", thDate:"तारीख", thCustomer:"ग्राहक", thItems:"आइटम", thTotal:"राशि", thStatus:"स्थिति",
+  thEnq:"पूछताछ", thType:"प्रकार", thContact:"संपर्क", thWhen:"पसंदीदा समय",
+  stPending:"Pending Demo Review", stReviewed:"Reviewed", stCancelled:"Cancelled",
+  markReviewed:"रीव्यूड मार्क करें", unmarkReviewed:"अनमार्क", view:"देखें", del:"डिलीट",
+  editProduct:"प्रोडक्ट एडिट करें", addProductTitle:"प्रोडक्ट जोड़ें",
+  pName:"प्रोडक्ट का नाम", pPrice:"कीमत (₹)", pDesc:"छोटा विवरण", pStyle:"इलस्ट्रेशन स्टाइल", pAvail:"डेमो उपलब्ध", pFeat:"होमपेज पर फीचर्ड",
+  save:"सेव करें", cancel:"रद्द करें", vPName:"प्रोडक्ट का नाम ज़रूरी है।", vPPrice:"0 से बड़ी कीमत दर्ज करें।",
+  productSaved:"प्रोडक्ट इसी ब्राउज़र में सेव हुआ।", productAdded:"प्रोडक्ट डेमो कैटलॉग में जुड़ गया।", productDeleted:"प्रोडक्ट डिलीट हो गया।",
+  productsReset:"कैटलॉग मूल 100 डेमो प्रोडक्ट्स पर रीसेट हो गया।",
+  enqDetails:"पूछताछ विवरण", noOrders:"अभी कोई डेमो ऑर्डर नहीं — कार्ट से एक ऑर्डर करें।", noEnqs:"अभी कोई पूछताछ नहीं — बुकिंग पूछताछ पेज से भेजें।",
+  dataCleared:"सभी लोकल डेमो डेटा साफ़ हो गया (कार्ट, ऑर्डर, पूछताछ, प्रोडक्ट एडिट्स)।",
+  clearData:"डेमो डेटा साफ़ करें", confirmClear:"सभी लोकली सेव डेमो डेटा साफ़ करें (कार्ट, ऑर्डर, पूछताछ, प्रोडक्ट एडिट्स)? भाषा सेटिंग बनी रहेगी।", confirmClearCart:"डेमो कार्ट से सभी आइटम हटाएँ?",
+  footAbout:"Decode YT एक डेमो गेमिंग स्टोर है जो 100 काल्पनिक प्रोडक्ट्स, लोकल डेमो कार्ट, प्री-ऑर्डर और बुकिंग पूछताछ दिखाता है। यह प्रदर्शन के लिए है — असली दुकान नहीं।",
+  footNav:"नेविगेशन", footCategories:"श्रेणियाँ", footContact:"संपर्क (डेमो)", footDemo:"काल्पनिक डेमो स्टोर। असली व्यवसाय नहीं।",
+  storageWarn:"⚠ इस ब्राउज़र में localStorage उपलब्ध नहीं है — ब्राउज़िंग चलेगी, पर कार्ट/ऑर्डर सेव नहीं हो पाएंगे।",
+  catMouse:"गेमिंग माउस", catKeyboard:"गेमिंग कीबोर्ड", catHeadset:"गेमिंग हेडसेट", catController:"गेमिंग कंट्रोलर", catGames:"गेमिंग गेम्स",
+  langName:"English",
+  waMsg:"नमस्ते Decode YT! मुझे डेमो वेबसाइट से गेमिंग प्रोडक्ट के बारे में पूछताछ करनी है।"
+}};
+
+let lang = Store.get(K.lang, "en");
+if(!I18N[lang]) lang = "en";
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+const catLabel = c => ({mouse:"catMouse",keyboard:"catKeyboard",headset:"catHeadset",controller:"catController",games:"catGames"}[c] ? t({mouse:"catMouse",keyboard:"catKeyboard",headset:"catHeadset",controller:"catController",games:"catGames"}[c]) : c);
+
+/* ==========================================================
+   PRODUCT DATA — 100 fictional demo products
+   ========================================================== */
+const CATS = ["mouse","keyboard","headset","controller","games"];
+const NAMES = {
+mouse:["NeonStrike M1","ViperVolt M2","GhostGlide M3","PlasmaCore M4","RazorFlux M5","TurboPixel M6","ShadowDrift M7","HyperClaw M8","IonSprint M9","CyberFang M10","QuantumGrip M11","AeroPulse M12","NightRaptor M13","VoltSpectre M14","CrimsonArc M15","ZenithGlide M16","PulseWraith M17","StormCursor M18","EchoBlade M19","LunarStrike M20"],
+keyboard:["CyberPulse K1","MechNova K2","TitanKeys K3","FrostByte K4","NeonType K5","PhantomDeck K6","ThunderGrid K7","SpectraBoard K8","VoltClack K9","AeroSwitch K10","NightForge K11","IonDeck K12","RaptorType K13","GlitchMaster K14","ZenithKeys K15","FluxBoard K16","EchoFrame K17","StormClack K18","LunarDeck K19","CrimsonType K20"],
+headset:["NovaSound H1","BassRift H2","EchoSphere H3","SonicPulse H4","VoidRunner H5","ClearCast H6","ThunderEar H7","AeroAcoustix H8","NightTone H9","IonWave H10","SpectraSound H11","VoltAudio H12","PhantomHear H13","RaptorVoice H14","ZenithCast H15","FluxTone H16","EchoVault H17","StormSound H18","LunarAudio H19","CrimsonBeat H20"],
+controller:["FluxPad C1","GripNova C2","TurboStick C3","ProDrift C4","NeonGrip C5","ShadowPad C6","HyperJoystick C7","IonControl C8","NightPlay C9","VoltStick C10","SpectraPad C11","RaptorGrip C12","ZenithPad C13","EchoStick C14","StormPad C15","LunarGrip C16","CrimsonPad C17","PhantomPlay C18","AeroPad C19","ThunderStick C20"],
+games:["Quantum Rift","Neon Abyss Zero","Cyber Saga","Star Forge","Shadow Realm","Pixel Storm","Void Runners","Turbo Legends","Iron Frontier","Mystic Vale","Galactic Drift","Rogue Circuit","Frozen Empire","Blaze Horizon","Dark Orbit","Mech Uprising","Lost Signal","Crimson Dynasty","Echo Protocol","Nova Strike"]
+};
+const PRICES = {
+mouse:[499,649,799,899,999,1199,1299,1499,1699,1899,2199,2499,2799,2999,3299,3599,3999,4299,4599,4999],
+keyboard:[899,1099,1299,1499,1699,1899,2199,2499,2799,2999,3299,3799,4299,4799,5299,5799,6299,6999,7999,8999],
+headset:[599,749,899,999,1199,1399,1599,1799,1999,2299,2599,2899,3199,3499,3999,4499,4999,5499,5999,6999],
+controller:[799,949,1099,1249,1399,1599,1799,1999,2199,2499,2799,2999,3299,3599,3999,4399,4799,5199,5599,5999],
+games:[399,449,499,549,599,649,699,799,899,999,1099,1199,1299,1499,1699,1899,1999,2199,2299,2499]
+};
+const SPECS = {
+mouse:i=>`${[8000,12000,16000,19000,22000,26000][i%6]} DPI · ${6+(i%4)} buttons · RGB glow`,
+keyboard:i=>`${["Red","Blue","Brown","Silver","Optical","Low-profile"][i%6]} switches · ${i%3===0?"TKL":"Full-size"} · per-key RGB`,
+headset:i=>`${[40,50][i%2]}mm drivers · ${i%2===0?"7.1 surround":"stereo"} · ${i%3===0?"detachable ":""}boom mic`,
+controller:i=>`${i%2===0?"Hall-effect":"Precision"} sticks · ${i%3===0?"pro paddles":"turbo mode"} · ${i%4===0?"wired":"2.4GHz + BT"}`,
+games:i=>`${["Open-world action","Neon rogue-like","Space strategy","Co-op shooter","Retro platformer","Cyber RPG"][i%6]} · Single player${i%2===0?" + online":""}`
+};
+const DESCS = {
+mouse:["Feather-light esports shell with a glowing RGB underglow and snappy optical switches.",
+"Ergonomic silhouette tuned for long ranked sessions, with programmable side buttons.",
+"Honeycomb-top precision mouse with adjustable DPI and a braided demo cable.",
+"Wireless-ready demo mouse with silent glides and a pulsing logo light strip."],
+keyboard:["Hot-swappable mechanical deck with per-key RGB waves and a sculpted wrist rest.",
+"Compact TKL board with doubleshot keycaps and a glowing aluminium top plate.",
+"Full-size board with tactile switches, media roller and detachable USB-C cable.",
+"Low-profile speed board built for fast taps, with underglow that ripples on every press."],
+headset:["Plush memory-foam cushions with deep bass tuning and a clear detachable mic.",
+"Lightweight esports headset with breathable earcups and glowing RGB rings.",
+"Studio-style demo headset with wide soundstage and flip-to-mute microphone.",
+"Surround-sound tuned cans with inline controls and a flexible boom mic."],
+controller:["Textured grips, hair-trigger stops and remappable paddles for competitive play.",
+"Ergonomic pad with hall-effect sticks, turbo buttons and a 3.5mm demo jack.",
+"Pro-style controller with swappable stick tops and adjustable trigger tension.",
+"Classic layout pad with responsive face buttons and a sharing shortcut."],
+games:["An original fictional adventure with hand-crafted neon worlds and a synth soundtrack.",
+"A demo-universe epic of rival factions, lost signals and impossible machines.",
+"Fast runs, glowing loot and a city that never sleeps — entirely fictional.",
+"Chart unknown sectors in this imagined saga of drift engines and star gates."]
+};
+const FEATURED_IDX = {mouse:[1,14],keyboard:[3,10],headset:[2,16],controller:[0,8],games:[0,4]};
+
+function buildBaseProducts(){
+  const list=[]; let n=0;
+  CATS.forEach(cat=>{
+    for(let i=0;i<20;i++){
+      n++;
+      list.push({
+        id:"p"+String(n).padStart(3,"0"),
+        name:NAMES[cat][i], cat, price:PRICES[cat][i],
+        desc:DESCS[cat][(i+(i>9?1:0))%DESCS[cat].length],
+        spec:SPECS[cat](i),
+        avail:!(i===12||i===7&&cat==="games"||i===18&&cat==="controller"),
+        featured:(FEATURED_IDX[cat]||[]).includes(i),
+        v:i%6, i
+      });
+    }
+  });
+  return list;
+}
+const BASE_PRODUCTS = buildBaseProducts();
+
+function loadProducts(){
+  const stored = Store.get(K.products, null);
+  if(Array.isArray(stored) && stored.length && stored.every(p=>p && p.id && p.name && CATS.includes(p.cat))){
+    return stored;
+  }
+  return BASE_PRODUCTS.map(p=>({...p}));
+}
+function saveProducts(){ Store.set(K.products, state.products); }
+
+/* ==========================================================
+   SVG ILLUSTRATION ENGINE (original, procedural)
+   ========================================================== */
+const PALETTES = {
+mouse:[["#00E5FF","#1677FF","#062633"],["#7C4DFF","#00E5FF","#1A1033"],["#FF4D6D","#FF9E5E","#2A0E18"],
+["#2BD9A3","#00B3FF","#0A2A22"],["#FFC24D","#FF5C7A","#2A1E08"],["#4DA6FF","#B388FF","#0A1A33"]],
+keyboard:[["#00E5FF","#1677FF","#0B1220"],["#FF4D6D","#7C4DFF","#160B20"],["#2BD9A3","#00E5FF","#08201A"],
+["#FFC24D","#FF7A4D","#201408"],["#B388FF","#4DA6FF","#140E26"],["#F2F7FF","#00E5FF","#101826"]],
+headset:[["#1677FF","#00E5FF","#081A2E"],["#7C4DFF","#FF4D6D","#180B24"],["#00B3FF","#2BD9A3","#06202A"],
+["#FF9E5E","#FFC24D","#241206"],["#4DA6FF","#00E5FF","#0A1430"],["#FF5C7A","#B388FF","#220A1A"]],
+controller:[["#00E5FF","#1677FF","#071522"],["#FF4D6D","#FFC24D","#240A10"],["#2BD9A3","#4DA6FF","#06201C"],
+["#7C4DFF","#00E5FF","#160A26"],["#F2F7FF","#1677FF","#10141F"],["#FF7A4D","#FF4D6D","#26100A"]],
+games:[["#00E5FF","#1677FF","#050B14"],["#FF4D6D","#FFC24D","#1A050C"],["#7C4DFF","#00E5FF","#0E051C"],
+["#2BD9A3","#1677FF","#04180F"],["#FF9E5E","#FF4D6D","#1C0A04"],["#4DA6FF","#B388FF","#060C1E"]]
+};
+
+function artSVG(p){
+  const pal = PALETTES[p.cat][p.v % 6];
+  const gid = "g"+p.id.replace(/[^a-z0-9]/gi,"") + p.v;
+  const [c1,c2,bg] = pal;
+  const shapeV = (p.i||0) % 3;
+  const defs = `<defs>
+    <linearGradient id="${gid}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+    <linearGradient id="${gid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A40"/><stop offset="1" stop-color="#0C1420"/></linearGradient>
+    <radialGradient id="${gid}r" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="${c1}" stop-opacity=".28"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></radialGradient>
+  </defs>`;
+  const bgPanel = `<rect width="400" height="300" fill="#0A111D"/><rect width="400" height="300" fill="url(#${gid}r)"/><ellipse cx="200" cy="252" rx="130" ry="16" fill="#000" opacity=".45"/>`;
+  let body = "";
+  if(p.cat==="mouse") body = mouseArt(gid,c1,c2,shapeV,p.v);
+  else if(p.cat==="keyboard") body = keyboardArt(gid,c1,c2,shapeV,p.v);
+  else if(p.cat==="headset") body = headsetArt(gid,c1,c2,shapeV,p.v);
+  else if(p.cat==="controller") body = controllerArt(gid,c1,c2,shapeV,p.v);
+  else body = gameArt(gid,c1,c2,(p.i||0)%6,p);
+  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(p.name)} — fictional ${esc(catLabel(p.cat))} illustration">${defs}${bgPanel}${body}</svg>`;
+}
+
+function mouseArt(gid,c1,c2,sv,v){
+  const tilt = sv===0 ? "" : sv===1 ? `transform="rotate(-8 200 160)"` : `transform="rotate(6 200 160)"`;
+  const shell = sv===2
+    ? `<path d="M200 60c-52 0-78 44-74 104 3 48 30 86 74 86s71-38 74-86c4-60-22-104-74-104Z" fill="url(#${gid}b)" stroke="${c1}" stroke-opacity=".55" stroke-width="2"/>`
+    : `<path d="M200 58c-46 0-74 40-74 96 0 58 30 96 74 96s74-38 74-96c0-56-28-96-74-96Z" fill="url(#${gid}b)" stroke="${c1}" stroke-opacity=".55" stroke-width="2"/>`;
+  const buttons = `<path d="M200 62v74M150 96c12-14 30-22 50-22M250 96c-12-14-30-22-50-22" stroke="${c1}" stroke-opacity=".5" stroke-width="2" fill="none"/>`;
+  const wheel = `<rect x="192" y="96" width="16" height="34" rx="8" fill="#0A0F18" stroke="url(#${gid}m)" stroke-width="2.5"/><line x1="200" y1="102" x2="200" y2="124" stroke="${c1}" stroke-width="2" stroke-dasharray="3 4"/>`;
+  const rgb = `<path d="M138 150c0 52 26 84 62 88" fill="none" stroke="url(#${gid}m)" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M262 150c0 52-26 84-62 88" fill="none" stroke="url(#${gid}m)" stroke-width="4" stroke-linecap="round" opacity=".9"/>`;
+  const side = v%2 ? `<rect x="128" y="140" width="10" height="16" rx="3" fill="${c1}" opacity=".8"/><rect x="128" y="162" width="10" height="16" rx="3" fill="${c2}" opacity=".8"/>` : "";
+  const dpi = `<g>${[0,1,2,3].map(k=>`<circle cx="200" cy="${152+k*14}" r="3.2" fill="${k<=v%4?c1:"#22314A"}"/>`).join("")}</g>`;
+  const logo = `<path d="M192 196h7a9 9 0 0 1 0 18h-7Zm5 4.5v9h2a4.5 4.5 0 0 0 0-9Z" fill="url(#${gid}m)"/>`;
+  return `<g ${tilt}>${shell}${buttons}${wheel}${rgb}${side}${dpi}${logo}</g>`;
+}
+
+function keyboardArt(gid,c1,c2,sv,v){
+  const w = sv===0?320:sv===1?270:300, x=200-w/2, y=96, kh=26, gap=6;
+  const rows = [12,12,11,10,7];
+  let keys="";
+  rows.forEach((n,r)=>{
+    const kw=(w-(n-1)*gap)/n, yy=y+r*(kh+gap);
+    for(let k=0;k<n;k++){
+      const hue = ((k+r*3+v)%6)/6;
+      const col = hue<.33?c1:hue<.66?c2:"#22314A";
+      keys+=`<rect x="${x+k*(kw+gap)}" y="${yy}" width="${kw}" height="${kh}" rx="5" fill="#141E2E" stroke="${col}" stroke-opacity="${.35+hue*.5}" stroke-width="1.4"/><rect x="${x+k*(kw+gap)+2.5}" y="${yy+2.5}" width="${kw-5}" height="${kh/2-2}" rx="3" fill="#1E2C42" opacity=".8"/>`;
+    }
+  });
+  const spacebar = `<rect x="${200-w*0.22}" y="${y+5*(kh+gap)}" width="${w*0.44}" height="${kh}" rx="5" fill="#141E2E" stroke="${c1}" stroke-opacity=".7" stroke-width="1.4"/>`;
+  const plate = `<rect x="${x-14}" y="${y-16}" width="${w+28}" height="${5*(kh+gap)+kh+30}" rx="14" fill="url(#${gid}b)" stroke="${c1}" stroke-opacity=".45" stroke-width="2"/>`;
+  const glow = `<rect x="${x-14}" y="${y+5*(kh+gap)+kh+10}" width="${w+28}" height="6" rx="3" fill="url(#${gid}m)" opacity=".85"/>`;
+  const cable = sv===2 ? "" : `<path d="M200 ${y-16} C200 ${y-40} ${230+(v*6)} ${y-46} ${236+(v*6)} ${y-60}" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  const knob = sv===1 ? `<circle cx="${x+w+0}" cy="${y-2}" r="11" fill="#0A0F18" stroke="url(#${gid}m)" stroke-width="2.5"/><line x1="${x+w}" y1="${y-2}" x2="${x+w+7}" y2="${y-9}" stroke="${c1}" stroke-width="2.5" stroke-linecap="round"/>` : "";
+  return `${plate}<g>${keys}</g>${spacebar}${glow}${cable}${knob}`;
+}
+
+function headsetArt(gid,c1,c2,sv,v){
+  const band = `<path d="M120 170v-18a80 80 0 0 1 160 0v18" fill="none" stroke="url(#${gid}b)" stroke-width="26" stroke-linecap="round"/><path d="M120 170v-18a80 80 0 0 1 160 0v18" fill="none" stroke="url(#${gid}m)" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
+  const pad = `<path d="M132 148v-6a68 68 0 0 1 136 0v6" fill="none" stroke="#22314A" stroke-width="10" stroke-linecap="round"/>`;
+  const cup = (cx,flip)=>`
+    <rect x="${cx-30}" y="158" width="60" height="82" rx="24" fill="url(#${gid}b)" stroke="${c1}" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="${cx-19}" y="170" width="38" height="58" rx="16" fill="#0B111C" stroke="${c2}" stroke-opacity=".6" stroke-width="1.6"/>
+    <circle cx="${cx}" cy="199" r="10" fill="none" stroke="url(#${gid}m)" stroke-width="3" opacity=".95"/>
+    <circle cx="${cx}" cy="199" r="3.5" fill="${c1}"/>`;
+  const mic = sv!==1 ? `<path d="M148 232c-6 18 4 30 24 32" fill="none" stroke="#22314A" stroke-width="7" stroke-linecap="round"/><path d="M148 232c-6 18 4 30 24 32" fill="none" stroke="${c1}" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle cx="174" cy="264" r="8" fill="url(#${gid}b)" stroke="${c1}" stroke-width="2"/>` : "";
+  const yoke = `<path d="M120 152v34M280 152v34" stroke="#2A3B55" stroke-width="8" stroke-linecap="round"/>`;
+  const glow = `<ellipse cx="200" cy="120" rx="70" ry="12" fill="url(#${gid}m)" opacity=".25"/>`;
+  return `${glow}${band}${pad}${yoke}${cup(120)}${cup(280)}${mic}`;
+}
+
+function controllerArt(gid,c1,c2,sv,v){
+  const body = `<path d="M132 108h136c14 0 24 6 30 20l26 66c6 18-2 36-20 40-16 4-30-4-38-18l-10-18H144l-10 18c-8 14-22 22-38 18-18-4-26-22-20-40l26-66c6-14 16-20 30-20Z" fill="url(#${gid}b)" stroke="${c1}" stroke-opacity=".5" stroke-width="2"/>`;
+  const dpad = `<g><rect x="128" y="140" width="16" height="48" rx="4" fill="#0B111C" stroke="${c2}" stroke-opacity=".7" stroke-width="1.6"/><rect x="112" y="156" width="48" height="16" rx="4" fill="#0B111C" stroke="${c2}" stroke-opacity=".7" stroke-width="1.6"/><circle cx="136" cy="164" r="3" fill="${c1}"/></g>`;
+  const faces = [["#FF5C7A",252,148],["#2BD9A3",276,164],["#FFC24D",252,180],["#4DA6FF",228,164]]
+    .map(([col,cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="9" fill="#0B111C" stroke="${col}" stroke-width="2.4"/><circle cx="${cx}" cy="${cy}" r="3" fill="${col}" opacity=".8"/>`).join("");
+  const stick = (cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="17" fill="#0B111C" stroke="url(#${gid}m)" stroke-width="2.6"/><circle cx="${cx}" cy="${cy}" r="9" fill="#141E2E" stroke="${c1}" stroke-opacity=".6" stroke-width="1.6"/><circle cx="${cx-3}" cy="${cy-3}" r="2.5" fill="${c1}" opacity=".7"/>`;
+  const mid = `<rect x="184" y="140" width="32" height="12" rx="6" fill="#0B111C" stroke="${c1}" stroke-opacity=".5" stroke-width="1.4"/><path d="M192 170h16M196 176h8" stroke="#2A3B55" stroke-width="3" stroke-linecap="round"/>`;
+  const bump = `<path d="M138 104c18-10 44-14 62-14s44 4 62 14" fill="none" stroke="url(#${gid}m)" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
+  const paddles = sv===2 ? `<path d="M84 208l-14 12M316 208l14 12" stroke="${c2}" stroke-width="6" stroke-linecap="round" opacity=".8"/>` : "";
+  const glowring = sv===1 ? `<circle cx="200" cy="164" r="86" fill="none" stroke="${c1}" stroke-opacity=".18" stroke-width="10"/>` : "";
+  return `${glowring}${body}${bump}${dpad}${faces}${stick(168,204)}${stick(232,204)}${mid}${paddles}`;
+}
+
+function gameArt(gid,c1,c2,scene,p){
+  const frame = `<rect x="98" y="28" width="204" height="244" rx="12" fill="#0B1220" stroke="url(#${gid}m)" stroke-width="2.5"/>
+  <clipPath id="${gid}c"><rect x="106" y="36" width="188" height="204" rx="8"/></clipPath>
+  <rect x="106" y="36" width="188" height="204" rx="8" fill="#070D17"/>`;
+  let sc="";
+  const stars = [[130,60],[160,90],[250,55],[270,120],[140,150],[230,170],[190,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="${c1}" opacity=".8"/>`).join("");
+  if(scene===0) sc = `${stars}<circle cx="200" cy="120" r="42" fill="url(#${gid}m)" opacity=".9"/><ellipse cx="200" cy="120" rx="70" ry="16" fill="none" stroke="${c2}" stroke-width="4" opacity=".8" transform="rotate(-16 200 120)"/><path d="M106 200q30-24 60 0t60 0t34-6v46H106Z" fill="${c2}" opacity=".35"/>`;
+  else if(scene===1) sc = `<circle cx="200" cy="110" r="38" fill="url(#${gid}m)"/><path d="M106 160 150 96l30 44 26-30 34 50 24-26 30 40v6H106Z" fill="${c2}" opacity=".5"/><g stroke="${c1}" stroke-width="1.4" opacity=".5">${[0,1,2,3,4].map(k=>`<line x1="106" y1="${176+k*13}" x2="294" y2="${176+k*13}"/>`).join("")}${[0,1,2,3,4,5].map(k=>`<line x1="${130+k*28}" y1="170" x2="${96+k*38}" y2="240"/>`).join("")}</g>`;
+  else if(scene===2) sc = `${stars}<path d="M200 44l22 52-14-4 26 62-18-6 30 66h-92l30-66-18 6 26-62-14 4Z" fill="url(#${gid}m)" opacity=".95"/>`;
+  else if(scene===3) sc = `${stars}<path d="M200 70l34 96-34-20-34 20Z" fill="url(#${gid}m)"/><path d="M200 96l20 58-20-12-20 12Z" fill="#070D17" opacity=".6"/><circle cx="150" cy="200" r="10" fill="${c2}" opacity=".8"/><circle cx="252" cy="196" r="7" fill="${c1}" opacity=".8"/><path d="M106 224q47-20 94 0t94 0v16H106Z" fill="${c2}" opacity=".4"/>`;
+  else if(scene===4) sc = `<circle cx="200" cy="124" r="58" fill="none" stroke="url(#${gid}m)" stroke-width="10" opacity=".9"/><circle cx="200" cy="124" r="36" fill="none" stroke="${c2}" stroke-width="5" opacity=".7"/>${stars}<circle cx="200" cy="124" r="12" fill="${c1}"/>`;
+  else sc = `${stars}<path d="M106 210q24-44 47 0t47 0t47 0t47 0v30H106Z" fill="url(#${gid}m)" opacity=".75"/><path d="M106 190q24-36 47 0t47 0t47 0t47 0" fill="none" stroke="${c2}" stroke-width="4" opacity=".7"/><circle cx="236" cy="86" r="20" fill="${c1}" opacity=".9"/><circle cx="236" cy="86" r="20" fill="none" stroke="#070D17" stroke-width="0"/><path d="M140 78l10 18h-20Z" fill="${c2}"/>`;
+  const titlebar = `<rect x="106" y="244" width="188" height="24" rx="6" fill="#0E1624"/><rect x="114" y="252" width="${Math.min(120, 26+p.name.length*5.5)}" height="8" rx="4" fill="url(#${gid}m)" opacity=".9"/>`;
+  const demoChip = `<g><rect x="236" y="44" width="50" height="18" rx="4" fill="#08101C" stroke="${c1}" stroke-opacity=".7"/><text x="261" y="57" font-family="monospace" font-size="10" letter-spacing="2" fill="${c1}" text-anchor="middle">DEMO</text></g>`;
+  return `${frame}<g clip-path="url(#${gid}c)">${sc}</g>${titlebar}${demoChip}`;
+}
+
+/* category icons */
+const CAT_ICONS = {
+mouse:(c="#00E5FF")=>`<svg viewBox="0 0 48 48" class="c-icon" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="10" fill="none" stroke="${c}" stroke-width="2.6"/><line x1="24" y1="6" x2="24" y2="20" stroke="${c}" stroke-width="2"/><rect x="21" y="12" width="6" height="9" rx="3" fill="${c}"/></svg>`,
+keyboard:(c="#1677FF")=>`<svg viewBox="0 0 48 48" class="c-icon" aria-hidden="true"><rect x="4" y="14" width="40" height="22" rx="4" fill="none" stroke="${c}" stroke-width="2.6"/><g fill="${c}"><rect x="9" y="19" width="5" height="4" rx="1"/><rect x="17" y="19" width="5" height="4" rx="1"/><rect x="25" y="19" width="5" height="4" rx="1"/><rect x="33" y="19" width="5" height="4" rx="1"/><rect x="9" y="26" width="5" height="4" rx="1"/><rect x="17" y="26" width="13" height="4" rx="1"/><rect x="33" y="26" width="5" height="4" rx="1"/></g></svg>`,
+headset:(c="#00E5FF")=>`<svg viewBox="0 0 48 48" class="c-icon" aria-hidden="true"><path d="M10 30v-4a14 14 0 0 1 28 0v4" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><rect x="7" y="28" width="8" height="12" rx="3.5" fill="${c}"/><rect x="33" y="28" width="8" height="12" rx="3.5" fill="${c}"/><path d="M12 40c0 4 5 5 9 5" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+controller:(c="#1677FF")=>`<svg viewBox="0 0 48 48" class="c-icon" aria-hidden="true"><path d="M15 14h18c3 0 5 1.5 6.4 4.6l4 9.8c1.3 3.7-.4 7.6-4.1 8.5-3 .8-5.9-.7-7.4-3.3l-1.4-2.6h-13l-1.4 2.6c-1.5 2.6-4.4 4.1-7.4 3.3-3.7-.9-5.4-4.8-4.1-8.5l4-9.8C10 15.5 12 14 15 14Z" fill="none" stroke="${c}" stroke-width="2.6"/><path d="M15 21v8M11 25h8" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="22.5" r="2" fill="${c}"/><circle cx="37" cy="26.5" r="2" fill="${c}"/></svg>`,
+games:(c="#00E5FF")=>`<svg viewBox="0 0 48 48" class="c-icon" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="3" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="24" cy="20" r="8" fill="none" stroke="${c}" stroke-width="2.2"/><circle cx="24" cy="20" r="2.6" fill="${c}"/><rect x="15" y="34" width="18" height="3.4" rx="1.7" fill="${c}" opacity=".8"/></svg>`
+};
+
+/* ==========================================================
+   APP STATE
+   ========================================================== */
+const state = {
+  products: loadProducts(),
+  cart: Store.get(K.cart, []).filter(l=>l && l.id && Number(l.qty)>0),
+  orders: Store.get(K.orders, []).filter(o=>o && o.id),
+  enquiries: Store.get(K.enquiries, []).filter(q=>q && q.id),
+  catalog: { q:"", cat:"all", min:"", max:"", sort:"featured", limit:24 },
+  adminTab: "products",
+  lastOrder: null,
+  lastEnq: null
+};
+function saveCart(){ Store.set(K.cart, state.cart); updateCartBadge(true); }
+function saveOrders(){ Store.set(K.orders, state.orders); }
+function saveEnqs(){ Store.set(K.enquiries, state.enquiries); }
+const findP = id => state.products.find(p=>p.id===id);
+const cartCount = () => state.cart.reduce((s,l)=>s+clampQty(l.qty),0);
+const cartSubtotal = () => state.cart.reduce((s,l)=>{const p=findP(l.id); return s + (p?p.price*clampQty(l.qty):0);},0);
+
+function addToCart(id, qty=1, silent=false){
+  const p = findP(id); if(!p) return;
+  const line = state.cart.find(l=>l.id===id);
+  if(line) line.qty = clampQty(line.qty + qty);
+  else state.cart.push({id, qty:clampQty(qty)});
+  saveCart();
+  if(!silent) toast(t("addedToCart") + " " + p.name, "okk");
+  const route = currentRoute();
+  if(route==="cart") renderRoute();
+}
+function setQty(id, qty){
+  const line = state.cart.find(l=>l.id===id); if(!line) return;
+  line.qty = clampQty(qty); saveCart(); renderRoute();
+}
+function removeFromCart(id){
+  state.cart = state.cart.filter(l=>l.id!==id); saveCart();
+  toast(t("removedFromCart"), "err"); renderRoute();
+}
+function clearCart(silent){ state.cart=[]; saveCart(); if(!silent){ toast(t("cartCleared")); renderRoute(); } }
+
+/* ==========================================================
+   UI HELPERS
+   ========================================================== */
+function toast(msg, kind=""){
+  const wrap = $("#toastWrap"); if(!wrap) return;
+  const el = document.createElement("div");
+  el.className = "toast " + kind; el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity="0"; el.style.transition="opacity .4s"; setTimeout(()=>el.remove(), 420); }, 2600);
+}
+function updateCartBadge(bump){
+  const b = $("#cartBadge"); if(!b) return;
+  b.textContent = cartCount();
+  if(bump){ b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+}
+function openModal(html){
+  const root = $("#modalRoot");
+  root.innerHTML = `<div class="modal-ov" role="dialog" aria-modal="true"><div class="modal panel">${html}</div></div>`;
+  const ov = $(".modal-ov", root);
+  ov.addEventListener("click", e=>{ if(e.target===ov) closeModal(); });
+  document.addEventListener("keydown", escClose);
+  const f = $("input,select,textarea,button", ov); if(f) f.focus();
+}
+function closeModal(){ const root=$("#modalRoot"); root.innerHTML=""; document.removeEventListener("keydown", escClose); }
+function escClose(e){ if(e.key==="Escape") closeModal(); }
+function confirmAct(msg){ return window.confirm(msg); }
+
+function productCard(p){
+  const avail = p.avail
+    ? `<span class="p-avail ok"><i></i>${t("inStock")}</span>`
+    : `<span class="p-avail no"><i></i>${t("outStock")}</span>`;
+  return `<article class="pcard rv">
+    <div class="p-art">
+      <span class="p-flag demoTag">${t("demoTag")}</span>
+      ${p.featured?`<span class="p-flag feat" style="left:auto;right:10px">★ ${t("featuredTag")}</span>`:""}
+      ${artSVG(p)}
+    </div>
+    <div class="p-body">
+      <span class="p-cat">${esc(catLabel(p.cat))}</span>
+      <h3 class="p-name">${esc(p.name)}</h3>
+      <p class="p-desc">${esc(p.desc)}</p>
+      <div class="p-row"><span class="p-price">${inr(p.price)}</span>${avail}</div>
+      <div class="p-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-action="add-cart" data-id="${p.id}">${t("addToCart")}</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-action="preorder-item" data-id="${p.id}">${t("preorder")}</button>
+      </div>
+    </div>
+  </article>`;
+}
+function emptyProductsHTML(){
+  return `<div class="empty-state rv in">
+    <svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M30 28h36c6 0 10 3 12.8 9.2l8 19.6c2.6 7.4-.8 15.2-8.2 17-6 1.6-11.8-1.4-14.8-6.6l-2.8-5.2H35l-2.8 5.2c-3 5.2-8.8 8.2-14.8 6.6-7.4-1.8-10.8-9.6-8.2-17l8-19.6C20 31 24 28 30 28Z" stroke="#00E5FF" stroke-width="3" opacity=".7"/><path d="M30 42v16M22 50h16" stroke="#1677FF" stroke-width="3" stroke-linecap="round"/><circle cx="64" cy="46" r="4" stroke="#1677FF" stroke-width="3"/><circle cx="72" cy="54" r="4" stroke="#00E5FF" stroke-width="3"/><path d="M38 80h20" stroke="#2A3B55" stroke-width="3" stroke-linecap="round"/></svg>
+    <h3>${t("noResults")}</h3><p>${t("noResultsSub")}</p>
+    <button class="btn btn-ghost" type="button" data-action="clear-filters">${t("clearFilters")}</button>
+  </div>`;
+}
+
+/* ==========================================================
+   ROUTER + VIEWS
+   ========================================================== */
+const app = $("#app");
+function currentRoute(){
+  const h = (location.hash || "#/").replace(/^#\/?/, "");
+  return h.split("/")[0] || "home";
+}
+function routeParam(){
+  const h = (location.hash || "#/").replace(/^#\/?/, "");
+  return h.split("/")[1] || "";
+}
+function navigate(hash){ if(location.hash===hash) renderRoute(); else location.hash = hash; }
+
+window.addEventListener("hashchange", renderRoute);
+function renderRoute(){
+  const route = currentRoute(), param = routeParam();
+  $$(".main-nav a, .mobile-nav a").forEach(a=>{
+    const on = a.dataset.route===route || (route==="categories" && a.dataset.route==="categories");
+    a.classList.toggle("active", on);
+    if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  $("#mobileNav").classList.remove("open");
+  $("#burger").setAttribute("aria-expanded","false");
+  if(route==="home") renderHome();
+  else if(route==="products") renderProducts(param);
+  else if(route==="categories"){ renderHome(true); }
+  else if(route==="cart") renderCart();
+  else if(route==="preorder") renderPreorder();
+  else if(route==="booking") renderBooking();
+  else if(route==="admin") renderAdmin();
+  else renderHome();
+  window.scrollTo({top:0, behavior:"auto"});
+  requestAnimationFrame(bindReveals);
+  if(route==="categories") setTimeout(()=>{ const el=$("#secCats"); if(el) el.scrollIntoView({behavior: prefersReduced()?"auto":"smooth"}); }, 60);
+}
+function prefersReduced(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+/* reveal on scroll */
+let io = null;
+function bindReveals(){
+  if(prefersReduced()){ $$(".rv").forEach(el=>el.classList.add("in")); return; }
+  if(!io) io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+  $$(".rv:not(.in)").forEach(el=>io.observe(el));
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const featured = state.products.filter(p=>p.featured).slice(0,10);
+  const featGrid = featured.length ? featured.map(productCard).join("") : state.products.slice(0,8).map(productCard).join("");
+  const catCards = CATS.map((c,i)=>{
+    const cols = ["#00E5FF","#1677FF","#2BD9A3","#7C4DFF","#FF5C7A"];
+    const n = state.products.filter(p=>p.cat===c).length;
+    return `<a class="ccard rv" href="#/products/${c}" style="--ac:${cols[i]};--acg:${cols[i]}33">
+      ${CAT_ICONS[c](cols[i])}
+      <h3>${esc(catLabel(c))}</h3>
+      <div class="c-count">${n} ${t("prodsInCat")}</div>
+      <span class="c-go">${t("browse")} →</span>
+    </a>`;
+  }).join("");
+  const tickerNames = state.products.slice(0,24).map(p=>p.name);
+  const half = tickerNames.map(n=>`<span><i>◢</i>${esc(n)}</span>`).join("");
+  const sample = k => state.products.find(p=>p.cat===k) || state.products[0];
+
+  app.innerHTML = `
+  <section class="hero" aria-labelledby="heroH1">
+    <div class="scanline" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-kick"><span class="dot" aria-hidden="true"></span>${t("heroKick")}</span>
+        <h1 class="hero-title" id="heroH1">${t("heroTitleA")}<br><span class="hl">${t("heroTitleB")}</span></h1>
+        <p class="hero-sub">${t("heroSub")}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#/products">${t("btnBrowse")}</a>
+          <a class="btn btn-ghost" href="#/booking">${t("btnBook")}</a>
+        </div>
+        <div class="hero-chips">
+          <span class="hchip"><b>${state.products.length}</b> ${t("chipProducts")}</span>
+          <span class="hchip"><b>₹</b> ${t("chipInr")}</span>
+          <span class="hchip"><b>अ/A</b> ${t("chipLang")}</span>
+          <span class="hchip live"><b id="pingVal">12ms</b> ${t("pingLabel")}</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"></div><div class="orbit o2"></div><div class="core-glow"></div>
+        <div class="tile t1"><span class="t-tag">HEADSET</span>${artSVG(sample("headset"))}</div>
+        <div class="tile t2"><span class="t-tag">CONTROLLER</span>${artSVG(sample("controller"))}</div>
+        <div class="tile t3"><span class="t-tag">MOUSE</span>${artSVG(sample("mouse"))}</div>
+        <div class="tile t4"><span class="t-tag">KEYBOARD</span>${artSVG(sample("keyboard"))}</div>
+        <div class="tile t5"><span class="t-tag">GAME</span>${artSVG(sample("games"))}</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">${half}${half}</div></div>
+
+  <section id="secFeatured" aria-labelledby="featH">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="sec-kick">Decode YT Selects</span><h2 class="sec-title" id="featH">${t("featured")}</h2><p class="sec-sub">${t("featuredSub")}</p></div>
+        <a class="btn btn-ghost btn-sm" href="#/products">${t("viewAll")} →</a>
+      </div>
+      <div class="grid-products">${featGrid}</div>
+    </div>
+  </section>
+
+  <section id="secCats" aria-labelledby="catsH" style="background:rgba(16,24,38,.35);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="sec-kick">Catalog</span><h2 class="sec-title" id="catsH">${t("cats")}</h2><p class="sec-sub">${t("catsSub")}</p></div></div>
+      <div class="grid-cats">${catCards}</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="benH">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="sec-kick">Why this demo</span><h2 class="sec-title" id="benH">${t("benefitsTitle")}</h2><p class="sec-sub">${t("benefitsSub")}</p></div></div>
+      <div class="benefits">
+        <div class="benefit rv"><span class="b-num">01</span><div><h3>${t("bn1t")}</h3><p>${t("bn1d")}</p></div></div>
+        <div class="benefit rv"><span class="b-num">02</span><div><h3>${t("bn2t")}</h3><p>${t("bn2d")}</p></div></div>
+        <div class="benefit rv"><span class="b-num">03</span><div><h3>${t("bn3t")}</h3><p>${t("bn3d")}</p></div></div>
+        <div class="benefit rv"><span class="b-num">04</span><div><h3>${t("bn4t")}</h3><p>${t("bn4d")}</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="enqH">
+    <div class="wrap">
+      <div class="panel enq-panel rv">
+        <div class="enq-left">
+          <span class="sec-kick">Booking Enquiry</span>
+          <h2 class="sec-title" id="enqH">${t("enqTitle")}</h2>
+          <p class="sec-sub">${t("enqSub")}</p>
+          <ol class="steps">
+            <li><span class="s-n">1</span>${t("step1")}</li>
+            <li><span class="s-n">2</span>${t("step2")}</li>
+            <li><span class="s-n">3</span>${t("step3")}</li>
+          </ol>
+        </div>
+        <div class="enq-right">
+          <a class="btn btn-primary" href="#/booking">${t("enqCta")}</a>
+          <p style="color:var(--muted);font-size:.85rem;text-align:center">${t("orCall")}</p>
+          <a class="btn btn-soft btn-sm" href="tel:+919838946699">📞 +91 98389 46699</a>
+          <a class="btn btn-wa btn-sm wa-msg" href="#" target="_blank" rel="noopener">WhatsApp · +91 98389 46699</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+  startPing();
+}
+let pingTimer=null;
+function startPing(){
+  clearInterval(pingTimer);
+  if(prefersReduced()) return;
+  pingTimer = setInterval(()=>{
+    const el = $("#pingVal"); if(!el){ clearInterval(pingTimer); return; }
+    el.textContent = (8 + Math.floor(Math.random()*18)) + "ms";
+  }, 2200);
+}
+
+/* ---------- PRODUCTS ---------- */
+function filteredProducts(){
+  const c = state.catalog;
+  let list = state.products.filter(p=>{
+    if(c.cat!=="all" && p.cat!==c.cat) return false;
+    if(c.min!=="" && p.price < Number(c.min)) return false;
+    if(c.max!=="" && p.price > Number(c.max)) return false;
+    if(c.q){
+      const q = c.q.toLowerCase();
+      const hay = (p.name+" "+p.desc+" "+p.spec+" "+catLabel(p.cat)).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if(c.sort==="priceAsc") list.sort((a,b)=>a.price-b.price);
+  else if(c.sort==="priceDesc") list.sort((a,b)=>b.price-a.price);
+  else if(c.sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0) || a.id.localeCompare(b.id));
+  return list;
+}
+function renderProducts(catParam){
+  if(catParam && CATS.includes(catParam)) state.catalog.cat = catParam;
+  else if(catParam==="all") state.catalog.cat="all";
+  const c = state.catalog;
+  const list = filteredProducts();
+  const shown = list.slice(0, c.limit);
+  const chips = ["all",...CATS].map(cc=>{
+    const n = cc==="all" ? state.products.length : state.products.filter(p=>p.cat===cc).length;
+    return `<button type="button" class="chip ${c.cat===cc?"on":""}" data-action="set-cat" data-cat="${cc}">${cc==="all"?t("allCats"):esc(catLabel(cc))} <span class="n">${n}</span></button>`;
+  }).join("");
+  app.innerHTML = `
+  <div class="wrap page-hero">
+    <div class="crumbs">Decode YT <b>/</b> ${t("navProducts")}</div>
+    <h1 class="sec-title">${t("navProducts")} <span style="color:var(--cyan)">·</span> <span style="color:var(--muted);font-size:.6em">${state.products.length} ${t("productsWord")}</span></h1>
+    <p class="sec-sub">${t("catsSub")}</p>
+  </div>
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="cat-chips" role="group" aria-label="${t("fCategory")}">${chips}</div>
+      <form class="panel toolbar" id="filterForm" aria-label="${t("navProducts")}">
+        <div class="f-field"><label for="fq">${t("searchPh")}</label>
+          <input id="fq" type="search" value="${esc(c.q)}" placeholder="${esc(t("searchPh"))}" autocomplete="off"></div>
+        <div class="f-field"><label for="fmin">${t("fMin")}</label><input id="fmin" type="number" min="0" step="50" value="${esc(c.min)}" placeholder="0"></div>
+        <div class="f-field"><label for="fmax">${t("fMax")}</label><input id="fmax" type="number" min="0" step="50" value="${esc(c.max)}" placeholder="9999"></div>
+        <div class="f-field"><label for="fsort">${t("fSort")}</label>
+          <select id="fsort">
+            <option value="featured" ${c.sort==="featured"?"selected":""}>${t("sortFeatured")}</option>
+            <option value="priceAsc" ${c.sort==="priceAsc"?"selected":""}>${t("sortPriceAsc")}</option>
+            <option value="priceDesc" ${c.sort==="priceDesc"?"selected":""}>${t("sortPriceDesc")}</option>
+            <option value="name" ${c.sort==="name"?"selected":""}>${t("sortName")}</option>
+          </select></div>
+        <div class="f-field"><label>&nbsp;</label><button class="btn btn-soft btn-sm" type="button" data-action="clear-filters" style="width:100%">${t("clearFilters")}</button></div>
+      </form>
+      <p class="count-line" id="countLine">${t("showing")} <b>${shown.length}</b> ${t("of")} <b>${list.length}</b> ${t("productsWord")}</p>
+      <div id="pGrid" class="grid-products">${shown.length?shown.map(productCard).join(""):emptyProductsHTML()}</div>
+      ${list.length>c.limit?`<div class="loadmore-wrap"><button class="btn btn-ghost" type="button" data-action="load-more">${t("loadMore")} (${list.length-c.limit})</button></div>`:""}
+    </div>
+  </section>`;
+  const apply = debounce(()=>{ c.limit=24; renderProductsKeepView(); },200);
+  $("#fq").addEventListener("input", e=>{ c.q=e.target.value; apply(); });
+  $("#fmin").addEventListener("input", e=>{ c.min=e.target.value; apply(); });
+  $("#fmax").addEventListener("input", e=>{ c.max=e.target.value; apply(); });
+  $("#fsort").addEventListener("change", e=>{ c.sort=e.target.value; c.limit=24; renderProductsKeepView(); });
+  $("#filterForm").addEventListener("submit", e=>e.preventDefault());
+}
+function renderProductsKeepView(){
+  const y = window.scrollY; renderProducts(); window.scrollTo(0, Math.min(y, 240));
+  requestAnimationFrame(bindReveals);
+}
+
+/* ---------- CART ---------- */
+function renderCart(){
+  const lines = state.cart.map(l=>({l, p:findP(l.id)})).filter(x=>x.p);
+  let body;
+  if(!lines.length){
+    body = `<div class="empty-state rv in">
+      <svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="38" cy="82" r="4" stroke="#00E5FF" stroke-width="3"/><circle cx="74" cy="82" r="4" stroke="#00E5FF" stroke-width="3"/><path d="M8 10h12l10 46a6 6 0 0 0 6 5h36a6 6 0 0 0 6-5l8-30H24" stroke="#1677FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>${t("cartEmpty")}</h3><p>${t("cartEmptySub")}</p>
+      <a class="btn btn-primary" href="#/products">${t("goShopping")}</a></div>`;
+  } else {
+    body = lines.map(({l,p})=>`
+      <div class="cart-item">
+        <div class="ci-art">${artSVG(p)}</div>
+        <div>
+          <div class="ci-cat">${esc(catLabel(p.cat))}</div>
+          <div class="ci-name">${esc(p.name)}</div>
+          <div class="ci-price">${inr(p.price)}</div>
+          <div class="qty-ctl" style="margin-top:8px" role="group" aria-label="${t("qty")} — ${esc(p.name)}">
+            <button type="button" data-action="dec" data-id="${p.id}" aria-label="−">−</button>
+            <span class="qv">${clampQty(l.qty)}</span>
+            <button type="button" data-action="inc" data-id="${p.id}" aria-label="+">+</button>
+          </div>
+        </div>
+        <div class="ci-right">
+          <span class="ci-total">${inr(p.price*clampQty(l.qty))}</span>
+          <button class="rm-btn" type="button" data-action="rm" data-id="${p.id}">✕ ${t("remove")}</button>
+        </div>
+      </div>`).join("");
+  }
+  const sub = cartSubtotal();
+  app.innerHTML = `
+  <div class="wrap page-hero">
+    <div class="crumbs">Decode YT <b>/</b> ${t("navCart")}</div>
+    <h1 class="sec-title">${t("cartTitle")}</h1>
+    <p class="sec-sub">${t("cartSub")}</p>
+  </div>
+  <section style="padding-top:24px">
+    <div class="wrap cart-layout">
+      <div>
+        ${body}
+        ${lines.length?`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <a class="btn btn-soft btn-sm" href="#/products">← ${t("goShopping")}</a>
+          <button class="btn btn-danger btn-sm" type="button" data-action="clear-cart">${t("clearCart")}</button>
+        </div>`:""}
+      </div>
+      <aside class="panel summary" aria-label="${t("orderSummary")}">
+        <h2 class="form-title" style="margin-bottom:10px">${t("orderSummary")}</h2>
+        <div class="sum-row"><span>${cartCount()} ${t("itemCount")}</span><span>${inr(sub)}</span></div>
+        <div class="sum-row"><span>${t("subtotal")}</span><span>${inr(sub)}</span></div>
+        <div class="sum-row total"><span>${t("total")}</span><b>${inr(sub)}</b></div>
+        ${lines.length
+          ? `<a class="btn btn-primary" style="width:100%;margin-top:18px" href="#/preorder">${t("proceed")}</a>`
+          : `<span class="btn btn-primary" style="width:100%;margin-top:18px;pointer-events:none;opacity:.5" aria-disabled="true">${t("proceed")}</span>`}
+        <div class="notice">${t("orderNotice")}</div>
+      </aside>
+    </div>
+  </section>`;
+}
+
+/* ---------- PRE-ORDER ---------- */
+function poItemsHTML(){
+  return state.cart.map(l=>{
+    const p = findP(l.id); if(!p) return "";
+    return `<div class="po-item">
+      <span class="pon">${esc(p.name)} <span style="color:var(--muted);font-size:.75rem;font-family:var(--body)">· ${esc(catLabel(p.cat))}</span></span>
+      <span class="pop">${inr(p.price)}</span>
+      <label class="pop" style="display:flex;align-items:center;gap:6px">${t("qty")}
+        <input type="number" min="1" max="99" value="${clampQty(l.qty)}" data-poid="${p.id}" aria-label="${t("qty")} — ${esc(p.name)}"></label>
+      <button class="icon-btn dngr" type="button" data-action="rm" data-id="${p.id}" aria-label="${t("remove")} ${esc(p.name)}">✕</button>
+    </div>`;
+  }).join("");
+}
+function renderPreorder(){
+  if(state.lastOrder){ renderPreorderSuccess(state.lastOrder); return; }
+  const has = state.cart.length>0;
+  const states = ["Andhra Pradesh","Assam","Bihar","Chhattisgarh","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Odisha","Punjab","Rajasthan","Tamil Nadu","Telangana","Uttar Pradesh","Uttarakhand","West Bengal","Other"];
+  app.innerHTML = `
+  <div class="wrap page-hero">
+    <div class="crumbs">Decode YT <b>/</b> ${t("navPreorder")}</div>
+    <h1 class="sec-title">${t("poTitle")}</h1>
+    <p class="sec-sub">${t("poSub")}</p>
+  </div>
+  <section style="padding-top:24px"><div class="wrap">
+    <form class="panel form-panel" id="poForm" novalidate>
+      <h2 class="form-title" style="margin-bottom:14px">1 · ${t("yourItems")}</h2>
+      <div id="poItems">${has?poItemsHTML():`<div class="notice warnbox">${t("noItems")} <a href="#/products" style="margin-left:6px">${t("goShopping")} →</a></div>`}</div>
+      <h2 class="form-title" style="margin:22px 0 14px">2 · ${t("fName")}</h2>
+      <div class="form-grid">
+        <div class="f-field"><label for="poName">${t("fName")} *</label><input id="poName" autocomplete="name" placeholder="${esc(t("phName"))}"><div class="f-err" id="eName"></div></div>
+        <div class="f-field"><label for="poPhone">${t("fPhone")} *</label><input id="poPhone" inputmode="numeric" autocomplete="tel" placeholder="${esc(t("phPhone"))}"><div class="f-err" id="ePhone"></div></div>
+        <div class="f-field full"><label for="poEmail">${t("fEmail")} *</label><input id="poEmail" type="email" autocomplete="email" placeholder="${esc(t("phEmail"))}"><div class="f-err" id="eEmail"></div></div>
+        <div class="f-field full"><label for="poAddr">${t("fAddress")} *</label><textarea id="poAddr" rows="2" placeholder="${esc(t("phAddress"))}"></textarea><div class="f-err" id="eAddr"></div></div>
+        <div class="f-field"><label for="poCity">${t("fCity")} *</label><input id="poCity" placeholder="${esc(t("phCity"))}"><div class="f-err" id="eCity"></div></div>
+        <div class="f-field"><label for="poState">${t("fState")} *</label>
+          <select id="poState"><option value="">—</option>${states.map(s=>`<option>${s}</option>`).join("")}</select><div class="f-err" id="eState"></div></div>
+        <div class="f-field"><label for="poPin">${t("fPin")} *</label><input id="poPin" inputmode="numeric" maxlength="6" placeholder="${esc(t("phPin"))}"><div class="f-err" id="ePin"></div></div>
+        <div class="f-field"><label for="poNotes">${t("fNotes")}</label><input id="poNotes" placeholder="${esc(t("phNotes"))}"></div>
+      </div>
+      <div class="notice">${t("orderNotice")}</div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit" ${has?"":"disabled"}>${t("submitOrder")}</button>
+        <a class="btn btn-soft" href="#/cart">← ${t("navCart")}</a>
+      </div>
+    </form>
+  </div></section>`;
+  $("#poForm").addEventListener("submit", onPreorderSubmit);
+}
+function fieldState(id, ok, msgKey){
+  const f = $(id).closest(".f-field");
+  const err = $(".f-err", f);
+  f.classList.toggle("invalid", !ok);
+  if(err) err.textContent = ok ? "" : t(msgKey);
+  return ok;
+}
+function onPreorderSubmit(e){
+  e.preventDefault();
+  // sync quantities from inputs first
+  $$("#poItems input[data-poid]").forEach(inp=>{
+    const line = state.cart.find(l=>l.id===inp.dataset.poid);
+    if(line) line.qty = clampQty(inp.value);
+  });
+  saveCart();
+  const name=$("#poName").value.trim(), phone=$("#poPhone").value.replace(/[\s-]/g,""), email=$("#poEmail").value.trim();
+  const addr=$("#poAddr").value.trim(), city=$("#poCity").value.trim(), stt=$("#poState").value, pin=$("#poPin").value.trim();
+  let ok = true;
+  ok = fieldState("#poName", name.length>=2, "vName") && ok;
+  ok = fieldState("#poPhone", /^[6-9]\d{9}$/.test(phone.replace(/^\+91/,"")) || /^\+91[6-9]\d{9}$/.test(phone), "vPhone") && ok;
+  ok = fieldState("#poEmail", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), "vEmail") && ok;
+  ok = fieldState("#poAddr", addr.length>=5, "vAddress") && ok;
+  ok = fieldState("#poCity", city.length>=2, "vCity") && ok;
+  ok = fieldState("#poState", stt!=="", "vState") && ok;
+  ok = fieldState("#poPin", /^[1-9]\d{5}$/.test(pin), "vPin") && ok;
+  const items = state.cart.map(l=>{const p=findP(l.id); return p?{id:p.id,name:p.name,price:p.price,qty:clampQty(l.qty)}:null;}).filter(Boolean);
+  if(!items.length){ toast(t("vItems"), "err"); ok=false; }
+  if(!ok){ const first = $(".f-field.invalid input, .f-field.invalid select, .f-field.invalid textarea"); if(first) first.focus(); return; }
+  const total = items.reduce((s,i)=>s+i.price*i.qty,0);
+  const order = {
+    id: uid("DY"), ts: Date.now(), status:"pending",
+    name, phone, email, address:addr, city, state:stt, pin, notes:$("#poNotes").value.trim(),
+    items, total
+  };
+  state.orders.unshift(order); saveOrders();
+  state.lastOrder = order;
+  clearCart(true);
+  renderPreorderSuccess(order);
+  window.scrollTo({top:0});
+}
+function renderPreorderSuccess(order){
+  app.innerHTML = `
+  <section style="padding-top:60px"><div class="wrap" style="max-width:720px">
+    <div class="panel success-box">
+      <div class="s-ico"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2BD9A3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h1 class="sec-title">${t("orderPlaced")}</h1>
+      <div><span style="color:var(--muted)">${t("yourOrderId")}:</span><br><span class="order-id">${order.id}</span></div>
+      <p style="color:var(--muted)">${fmtDT(order.ts)} · ${order.items.reduce((s,i)=>s+i.qty,0)} ${t("itemCount")} · <b style="color:var(--cyan)">${inr(order.total)}</b></p>
+      <div class="notice" style="text-align:left;max-width:520px;margin:18px auto"><b>${t("orderNotice")}</b></div>
+      <p style="color:var(--muted);font-size:.88rem">${t("orderSavedTo")}</p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap">
+        <a class="btn btn-ghost" href="#/admin">${t("viewAdmin")}</a>
+        <button class="btn btn-soft" type="button" data-action="new-order">${t("goShopping")}</button>
+      </div>
+    </div>
+  </div></section>`;
+}
+
+/* ---------- BOOKING ---------- */
+function renderBooking(){
+  if(state.lastEnq){ renderBookingSuccess(state.lastEnq); return; }
+  app.innerHTML = `
+  <div class="wrap page-hero">
+    <div class="crumbs">Decode YT <b>/</b> ${t("navBooking")}</div>
+    <h1 class="sec-title">${t("bkTitle")}</h1>
+    <p class="sec-sub">${t("bkSub")}</p>
+  </div>
+  <section style="padding-top:24px"><div class="wrap" style="max-width:820px">
+    <form class="panel form-panel" id="bkForm" novalidate>
+      <div class="form-grid">
+        <div class="f-field"><label for="bkType">${t("bkType")} *</label>
+          <select id="bkType">
+            <option value="">—</option>
+            <option value="product">${t("etProduct")}</option>
+            <option value="setup">${t("etSetup")}</option>
+            <option value="reserve">${t("etReserve")}</option>
+            <option value="general">${t("etGeneral")}</option>
+          </select><div class="f-err" id="eType"></div></div>
+        <div class="f-field"><label for="bkInterest">${t("bkInterest")} *</label><input id="bkInterest" placeholder="${esc(t("phInterest"))}"><div class="f-err" id="eInterest"></div></div>
+        <div class="f-field"><label for="bkName">${t("fName")} *</label><input id="bkName" autocomplete="name" placeholder="${esc(t("phName"))}"><div class="f-err" id="eBkName"></div></div>
+        <div class="f-field"><label for="bkPhone">${t("fPhone")} *</label><input id="bkPhone" inputmode="numeric" autocomplete="tel" placeholder="${esc(t("phPhone"))}"><div class="f-err" id="eBkPhone"></div></div>
+        <div class="f-field full"><label for="bkEmail">${t("fEmail")} *</label><input id="bkEmail" type="email" autocomplete="email" placeholder="${esc(t("phEmail"))}"><div class="f-err" id="eBkEmail"></div></div>
+        <div class="f-field"><label for="bkDate">${t("bkDate")} *</label><input id="bkDate" type="date" min="${todayStr()}"><div class="f-err" id="eDate"></div></div>
+        <div class="f-field"><label for="bkTime">${t("bkTime")} *</label><input id="bkTime" type="time"><div class="f-err" id="eTime"></div></div>
+        <div class="f-field full"><label for="bkMsg">${t("bkMsg")}</label><textarea id="bkMsg" rows="4" placeholder="${esc(t("phMsg"))}"></textarea></div>
+      </div>
+      <div class="notice">${t("enqNotice")}</div>
+      <button class="btn btn-primary" type="submit" style="margin-top:20px">${t("submitEnq")}</button>
+    </form>
+  </div></section>`;
+  $("#bkForm").addEventListener("submit", onBookingSubmit);
+}
+function onBookingSubmit(e){
+  e.preventDefault();
+  const type=$("#bkType").value, interest=$("#bkInterest").value.trim(), name=$("#bkName").value.trim();
+  const phone=$("#bkPhone").value.replace(/[\s-]/g,""), email=$("#bkEmail").value.trim();
+  const date=$("#bkDate").value, time=$("#bkTime").value;
+  let ok = true;
+  ok = fieldState("#bkType", type!=="", "vType") && ok;
+  ok = fieldState("#bkInterest", interest.length>=2, "vInterest") && ok;
+  ok = fieldState("#bkName", name.length>=2, "vName") && ok;
+  ok = fieldState("#bkPhone", /^[6-9]\d{9}$/.test(phone.replace(/^\+91/,"")) || /^\+91[6-9]\d{9}$/.test(phone), "vPhone") && ok;
+  ok = fieldState("#bkEmail", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), "vEmail") && ok;
+  ok = fieldState("#bkDate", date!=="" && date>=todayStr(), "vDate") && ok;
+  ok = fieldState("#bkTime", time!=="", "vTime") && ok;
+  if(!ok){ const first=$(".f-field.invalid input, .f-field.invalid select"); if(first) first.focus(); return; }
+  const enq = { id: uid("ENQ"), ts: Date.now(), type, interest, name, phone, email, date, time, message: $("#bkMsg").value.trim(), reviewed:false };
+  state.enquiries.unshift(enq); saveEnqs();
+  state.lastEnq = enq;
+  renderBookingSuccess(enq);
+  window.scrollTo({top:0});
+}
+const ENQ_TYPE_KEY = {product:"etProduct", setup:"etSetup", reserve:"etReserve", general:"etGeneral"};
+function renderBookingSuccess(enq){
+  app.innerHTML = `
+  <section style="padding-top:60px"><div class="wrap" style="max-width:720px">
+    <div class="panel success-box">
+      <div class="s-ico"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2BD9A3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h1 class="sec-title">${t("bkPlaced")}</h1>
+      <div><span style="color:var(--muted)">${t("yourEnqId")}:</span><br><span class="order-id">${enq.id}</span></div>
+      <p style="color:var(--muted)">${fmtDT(enq.ts)} · ${esc(t(ENQ_TYPE_KEY[enq.type]||"etGeneral"))} · ${esc(enq.date)} ${esc(enq.time)}</p>
+      <div class="notice" style="text-align:left;max-width:520px;margin:18px auto"><b>${t("enqNotice")}</b></div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap">
+        <a class="btn btn-ghost" href="#/admin">${t("viewAdmin")}</a>
+        <button class="btn btn-soft" type="button" data-action="new-enquiry">${t("submitEnq")}</button>
+        <a class="btn btn-primary" href="#/products">${t("goShopping")}</a>
+      </div>
+    </div>
+  </div></section>`;
+}
+
+/* ---------- ADMIN ---------- */
+function renderAdmin(){
+  const tab = state.adminTab;
+  const stats = `
+    <div class="stat panel rv"><span class="s-lab">${t("stProducts")}</span><span class="s-val">${state.products.length}</span></div>
+    <div class="stat panel rv"><span class="s-lab">${t("stOrders")}</span><span class="s-val">${state.orders.length}</span></div>
+    <div class="stat panel rv"><span class="s-lab">${t("stEnquiries")}</span><span class="s-val">${state.enquiries.length}</span></div>
+    <div class="stat panel rv"><span class="s-lab">${t("stCart")}</span><span class="s-val">${cartCount()}</span></div>`;
+  let tabBody = "";
+  if(tab==="products") tabBody = adminProductsTab();
+  else if(tab==="orders") tabBody = adminOrdersTab();
+  else tabBody = adminEnqsTab();
+  app.innerHTML = `
+  <div class="wrap page-hero">
+    <div class="crumbs">Decode YT <b>/</b> ${t("navAdmin")}</div>
+    <div class="admin-head">
+      <div><h1 class="sec-title">${t("admTitle")}</h1><p class="sec-sub">${t("admSub")}</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" type="button" data-action="admin-add">${t("addProduct")}</button>
+        <button class="btn btn-danger btn-sm" type="button" data-action="admin-reset">${t("resetProducts")}</button>
+      </div>
+    </div>
+  </div>
+  <section style="padding-top:8px"><div class="wrap">
+    <div class="stat-grid">${stats}</div>
+    <div class="adm-tabs" role="tablist">
+      <button class="adm-tab ${tab==="products"?"on":""}" type="button" data-action="adm-tab" data-tab="products">${t("tabProducts")}</button>
+      <button class="adm-tab ${tab==="orders"?"on":""}" type="button" data-action="adm-tab" data-tab="orders">${t("tabOrders")}</button>
+      <button class="adm-tab ${tab==="enqs"?"on":""}" type="button" data-action="adm-tab" data-tab="enqs">${t("tabEnquiries")}</button>
+    </div>
+    ${tabBody}
+    <details class="guide">
+      <summary>📘 Publish this demo free on GitHub Pages (README)</summary>
+      <ol>
+        <li>Download/save this single file as <code>index.html</code> inside a folder (e.g. <code>decode-yt/</code>).</li>
+        <li>Open it locally by double-clicking, or run a free local server: <code>python -m http.server 8000</code> then visit <code>http://localhost:8000</code>.</li>
+        <li>Create a free GitHub account, then <b>New repository</b> → name it <code>decode-yt</code> → Public.</li>
+        <li>Click <b>Add file → Upload files</b> and upload <code>index.html</code>, then commit.</li>
+        <li>Go to <b>Settings → Pages</b>. Source: <b>Deploy from a branch</b>; Branch: <b>main</b>, folder: <b>/ (root)</b> → Save.</li>
+        <li>After ~1 minute your site is live at <code>https://YOUR-USERNAME.github.io/decode-yt/</code> — the link is shown on the same Pages screen.</li>
+        <li>To update: upload the changed file again (or press <code>.</code> on the repo to edit in-browser) — Pages redeploys automatically.</li>
+        <li>Broken images/paths? This build is a single file with inline SVG art, so there are no external assets to break. If you split it into folders later, always use <b>relative paths</b> (e.g. <code>css/styles.css</code>, never <code>/css/...</code>).</li>
+        <li>Limitations: GitHub Pages is static — localStorage data lives per-browser only. Shared online orders, private admin and real payments need a server/database service.</li>
+      </ol>
+    </details>
+  </div></section>`;
+}
+function adminProductsTab(){
+  const rows = state.products.map(p=>`
+    <tr>
+      <td class="num">${esc(p.id)}</td>
+      <td><b>${esc(p.name)}</b>${p.featured?` <span class="status-pill st-reviewed">★</span>`:""}</td>
+      <td>${esc(catLabel(p.cat))}</td>
+      <td class="num">${inr(p.price)}</td>
+      <td><input type="checkbox" data-action="tog-avail" data-id="${p.id}" ${p.avail?"checked":""} aria-label="${t("thAvail")} — ${esc(p.name)}"></td>
+      <td><input type="checkbox" data-action="tog-feat" data-id="${p.id}" ${p.featured?"checked":""} aria-label="${t("thFeat")} — ${esc(p.name)}"></td>
+      <td style="white-space:nowrap">
+        <button class="icon-btn" type="button" data-action="admin-edit" data-id="${p.id}" aria-label="${t("editProduct")} ${esc(p.name)}" title="${t("editProduct")}">✎</button>
+        <button class="icon-btn dngr" type="button" data-action="admin-delete" data-id="${p.id}" aria-label="${t("del")} ${esc(p.name)}" title="${t("del")}">🗑</button>
+      </td>
+    </tr>`).join("");
+  return `<div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>${t("thId")}</th><th>${t("thProduct")}</th><th>${t("thCat")}</th><th>${t("thPrice")}</th><th>${t("thAvail")}</th><th>${t("thFeat")}</th><th>${t("thAct")}</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+function adminOrdersTab(){
+  if(!state.orders.length) return `<div class="empty-state rv in"><h3>${t("noOrders")}</h3><a class="btn btn-primary" href="#/products">${t("goShopping")}</a></div>`;
+  const rows = state.orders.map(o=>`
+    <tr>
+      <td class="num">${esc(o.id)}</td>
+      <td>${fmtDT(o.ts)}</td>
+      <td><b>${esc(o.name)}</b><br><span style="color:var(--muted);font-size:.8rem">${esc(o.phone)}</span></td>
+      <td>${o.items.reduce((s,i)=>s+i.qty,0)}</td>
+      <td class="num">${inr(o.total)}</td>
+      <td>
+        <select data-action="order-status" data-id="${o.id}" aria-label="${t("thStatus")} — ${esc(o.id)}">
+          <option value="pending" ${o.status==="pending"?"selected":""}>${t("stPending")}</option>
+          <option value="reviewed" ${o.status==="reviewed"?"selected":""}>${t("stReviewed")}</option>
+          <option value="cancelled" ${o.status==="cancelled"?"selected":""}>${t("stCancelled")}</option>
+        </select>
+      </td>
+      <td><span class="status-pill st-${o.status}">${t({pending:"stPending",reviewed:"stReviewed",cancelled:"stCancelled"}[o.status])}</span>
+        <button class="icon-btn" type="button" data-action="order-view" data-id="${o.id}" aria-label="${t("view")} ${esc(o.id)}" title="${t("view")}">👁</button></td>
+    </tr>`).join("");
+  return `<div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>${t("thOrder")}</th><th>${t("thDate")}</th><th>${t("thCustomer")}</th><th>${t("thItems")}</th><th>${t("thTotal")}</th><th>${t("thStatus")}</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+function adminEnqsTab(){
+  if(!state.enquiries.length) return `<div class="empty-state rv in"><h3>${t("noEnqs")}</h3><a class="btn btn-primary" href="#/booking">${t("navBooking")}</a></div>`;
+  const rows = state.enquiries.map(q=>`
+    <tr>
+      <td class="num">${esc(q.id)}</td>
+      <td>${esc(t(ENQ_TYPE_KEY[q.type]||"etGeneral"))}</td>
+      <td><b>${esc(q.name)}</b><br><span style="color:var(--muted);font-size:.8rem">${esc(q.phone)} · ${esc(q.email)}</span></td>
+      <td>${esc(q.date)} ${esc(q.time)}</td>
+      <td><span class="status-pill ${q.reviewed?"st-reviewed":"st-pending"}">${q.reviewed?t("stReviewed"):t("stPending")}</span></td>
+      <td style="white-space:nowrap">
+        <button class="icon-btn" type="button" data-action="eq-view" data-id="${q.id}" title="${t("view")}" aria-label="${t("view")} ${esc(q.id)}">👁</button>
+        <button class="icon-btn" type="button" data-action="eq-toggle" data-id="${q.id}" title="${q.reviewed?t("unmarkReviewed"):t("markReviewed")}" aria-label="${q.reviewed?t("unmarkReviewed"):t("markReviewed")}">✓</button>
+        <button class="icon-btn dngr" type="button" data-action="eq-del" data-id="${q.id}" title="${t("del")}" aria-label="${t("del")} ${esc(q.id)}">🗑</button>
+      </td>
+    </tr>`).join("");
+  return `<div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>${t("thEnq")}</th><th>${t("thType")}</th><th>${t("thContact")}</th><th>${t("thWhen")}</th><th>${t("thStatus")}</th><th>${t("thAct")}</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+/* admin product modal */
+function productModal(p){
+  const isNew = !p;
+  p = p || {id:"", name:"", cat:"mouse", price:"", desc:"", avail:true, featured:false, v:0};
+  openModal(`
+    <h3>${isNew?t("addProductTitle"):t("editProduct")} <button class="x" type="button" data-action="close-modal" aria-label="${t("cancel")}">×</button></h3>
+    <form id="pmForm" novalidate>
+      <div class="form-grid">
+        <div class="f-field full"><label for="pmName">${t("pName")} *</label><input id="pmName" value="${esc(p.name)}"><div class="f-err" id="ePmName"></div></div>
+        <div class="f-field"><label for="pmCat">${t("thCat")}</label>
+          <select id="pmCat">${CATS.map(c=>`<option value="${c}" ${p.cat===c?"selected":""}>${esc(catLabel(c))}</option>`).join("")}</select></div>
+        <div class="f-field"><label for="pmPrice">${t("pPrice")} *</label><input id="pmPrice" type="number" min="1" value="${esc(p.price)}"><div class="f-err" id="ePmPrice"></div></div>
+        <div class="f-field full"><label for="pmDesc">${t("pDesc")}</label><textarea id="pmDesc" rows="2">${esc(p.desc)}</textarea></div>
+        <div class="f-field full"><label for="pmStyle">${t("pStyle")}</label>
+          <select id="pmStyle">${[0,1,2,3,4,5].map(s=>`<option value="${s}" ${Number(p.v)===s?"selected":""}>Style ${"ABCDEF"[s]}</option>`).join("")}</select></div>
+        <div class="f-field"><label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:.9rem"><input type="checkbox" id="pmAvail" ${p.avail?"checked":""}> ${t("pAvail")}</label></div>
+        <div class="f-field"><label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:.9rem"><input type="checkbox" id="pmFeat" ${p.featured?"checked":""}> ${t("pFeat")}</label></div>
+      </div>
+      <div id="pmPrev" style="margin-top:14px;border:1px solid var(--line-soft);border-radius:10px;overflow:hidden"></div>
+      <div class="m-actions">
+        <button class="btn btn-soft" type="button" data-action="close-modal">${t("cancel")}</button>
+        <button class="btn btn-primary" type="submit">${t("save")}</button>
+      </div>
+    </form>`);
+  const prev = () => {
+    const tmp = {id: p.id||"preview", name: $("#pmName").value||"Preview", cat: $("#pmCat").value, v:Number($("#pmStyle").value), i:Number($("#pmStyle").value)};
+    $("#pmPrev").innerHTML = artSVG(tmp);
+  };
+  prev();
+  ["pmCat","pmStyle","pmName"].forEach(id=>$("#"+id).addEventListener("change", prev));
+  $("#pmForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    const name=$("#pmName").value.trim(), price=Number($("#pmPrice").value);
+    let ok = fieldState("#pmName", name.length>=2, "vPName");
+    ok = fieldState("#pmPrice", price>0, "vPPrice") && ok;
+    if(!ok) return;
+    const data = { name, cat:$("#pmCat").value, price, desc:$("#pmDesc").value.trim()||"Fictional demo product.",
+      avail:$("#pmAvail").checked, featured:$("#pmFeat").checked, v:Number($("#pmStyle").value) };
+    if(isNew){
+      state.products.push({ id:"c"+Date.now().toString(36), i:Math.floor(Math.random()*20), spec:"", ...data });
+      saveProducts(); toast(t("productAdded"),"okk");
+    } else {
+      Object.assign(p, data); saveProducts(); toast(t("productSaved"),"okk");
+    }
+    closeModal(); renderAdmin(); requestAnimationFrame(bindReveals);
+  });
+}
+
+/* ==========================================================
+   GLOBAL EVENT DELEGATION
+   ========================================================== */
+document.addEventListener("click", e=>{
+  const el = e.target.closest("[data-action]");
+  if(!el) return;
+  const a = el.dataset.action, id = el.dataset.id;
+  switch(a){
+    case "add-cart": addToCart(id); break;
+    case "preorder-item": {
+      if(!state.cart.find(l=>l.id===id)) addToCart(id, 1, true);
+      state.lastOrder = null;
+      navigate("#/preorder"); break;
+    }
+    case "inc": { const l=state.cart.find(x=>x.id===id); if(l) setQty(id, l.qty+1); break; }
+    case "dec": { const l=state.cart.find(x=>x.id===id); if(l) setQty(id, l.qty-1); break; }
+    case "rm": removeFromCart(id); if(currentRoute()==="preorder" && !state.cart.length){ /* stays, shows notice */ } break;
+    case "clear-cart": if(confirmAct(t("confirmClearCart"))) clearCart(); break;
+    case "load-more": state.catalog.limit += 24; renderProductsKeepView(); break;
+    case "set-cat": state.catalog.cat = el.dataset.cat; state.catalog.limit = 24; renderProductsKeepView(); break;
+    case "clear-filters":
+      state.catalog = { q:"", cat:"all", min:"", max:"", sort:"featured", limit:24 };
+      if(currentRoute()==="products") renderProducts(); break;
+    case "close-modal": closeModal(); break;
+    case "new-order": state.lastOrder=null; navigate("#/products"); break;
+    case "new-enquiry": state.lastEnq=null; renderBooking(); requestAnimationFrame(bindReveals); break;
+    case "adm-tab": state.adminTab = el.dataset.tab; renderAdmin(); requestAnimationFrame(bindReveals); break;
+    case "admin-add": productModal(null); break;
+    case "admin-edit": productModal(findP(id)); break;
+    case "admin-delete":
+      if(confirmAct(t("confirmDelete"))){
+        state.products = state.products.filter(p=>p.id!==id);
+        state.cart = state.cart.filter(l=>findP(l.id));
+        saveProducts(); saveCart(); toast(t("productDeleted"),"err"); renderAdmin();
+      } break;
+    case "admin-reset":
+      if(confirmAct(t("confirmReset"))){
+        Store.remove(K.products); state.products = loadProducts();
+        state.cart = state.cart.filter(l=>findP(l.id)); saveCart();
+        toast(t("productsReset"),"okk"); renderAdmin();
+      } break;
+    case "tog-avail": { const p=findP(id); if(p){ p.avail=el.checked; saveProducts(); } break; }
+    case "tog-feat": { const p=findP(id); if(p){ p.featured=el.checked; saveProducts(); } break; }
+    case "order-status": {
+      const o=state.orders.find(x=>x.id===id); if(o){ o.status=el.value; saveOrders(); renderAdmin(); } break;
+    }
+    case "order-view": {
+      const o=state.orders.find(x=>x.id===id); if(!o) break;
+      openModal(`<h3>${esc(o.id)} <button class="x" type="button" data-action="close-modal" aria-label="${t("cancel")}">×</button></h3>
+        <dl class="kv">
+          <dt>${t("thDate")}</dt><dd>${fmtDT(o.ts)}</dd>
+          <dt>${t("fName")}</dt><dd>${esc(o.name)}</dd>
+          <dt>${t("fPhone")}</dt><dd>${esc(o.phone)}</dd>
+          <dt>${t("fEmail")}</dt><dd>${esc(o.email)}</dd>
+          <dt>${t("fAddress")}</dt><dd>${esc(o.address)}, ${esc(o.city)}, ${esc(o.state)} — ${esc(o.pin)}</dd>
+          ${o.notes?`<dt>${t("fNotes")}</dt><dd>${esc(o.notes)}</dd>`:""}
+          <dt>${t("thStatus")}</dt><dd><span class="status-pill st-${o.status}">${t({pending:"stPending",reviewed:"stReviewed",cancelled:"stCancelled"}[o.status])}</span></dd>
+          <dt>${t("yourItems")}</dt><dd>${o.items.map(i=>`${esc(i.name)} × ${i.qty} — ${inr(i.price*i.qty)}`).join("<br>")}</dd>
+          <dt>${t("total")}</dt><dd><b style="color:var(--cyan)">${inr(o.total)}</b></dd>
+        </dl>
+        <div class="notice" style="margin-top:16px">${t("orderNotice")}</div>
+        <div class="m-actions"><button class="btn btn-soft" type="button" data-action="close-modal">${t("cancel")}</button></div>`);
+      break;
+    }
+    case "eq-view": {
+      const q=state.enquiries.find(x=>x.id===id); if(!q) break;
+      openModal(`<h3>${t("enqDetails")} <button class="x" type="button" data-action="close-modal" aria-label="${t("cancel")}">×</button></h3>
+        <dl class="kv">
+          <dt>ID</dt><dd>${esc(q.id)}</dd>
+          <dt>${t("thDate")}</dt><dd>${fmtDT(q.ts)}</dd>
+          <dt>${t("bkType")}</dt><dd>${esc(t(ENQ_TYPE_KEY[q.type]||"etGeneral"))}</dd>
+          <dt>${t("bkInterest")}</dt><dd>${esc(q.interest)}</dd>
+          <dt>${t("fName")}</dt><dd>${esc(q.name)}</dd>
+          <dt>${t("fPhone")}</dt><dd>${esc(q.phone)}</dd>
+          <dt>${t("fEmail")}</dt><dd>${esc(q.email)}</dd>
+          <dt>${t("bkDate")}</dt><dd>${esc(q.date)}</dd>
+          <dt>${t("bkTime")}</dt><dd>${esc(q.time)}</dd>
+          <dt>${t("bkMsg")}</dt><dd>${esc(q.message)||"—"}</dd>
+        </dl>
+        <div class="notice" style="margin-top:16px">${t("enqNotice")}</div>
+        <div class="m-actions"><button class="btn btn-soft" type="button" data-action="close-modal">${t("cancel")}</button></div>`);
+      break;
+    }
+    case "eq-toggle": {
+      const q=state.enquiries.find(x=>x.id===id); if(q){ q.reviewed=!q.reviewed; saveEnqs(); renderAdmin(); } break;
+    }
+    case "eq-del":
+      if(confirmAct(t("confirmDelete"))){
+        state.enquiries = state.enquiries.filter(q=>q.id!==id); saveEnqs(); renderAdmin();
+      } break;
+  }
+});
+
+/* change events (selects / checkboxes with data-action that don't bubble click) */
+document.addEventListener("change", e=>{
+  const el = e.target.closest('select[data-action="order-status"]');
+  if(el){
+    const o = state.orders.find(x=>x.id===el.dataset.id);
+    if(o){ o.status = el.value; saveOrders(); renderAdmin(); }
+  }
+});
+
+/* ==========================================================
+   LANGUAGE
+   ========================================================== */
+function setLang(l){
+  lang = I18N[l] ? l : "en";
+  Store.set(K.lang, lang);
+  document.documentElement.lang = lang==="hi" ? "hi" : "en";
+  applyStaticI18n();
+  state.lastOrder = null; state.lastEnq = null;
+  // keep form progress across the language switch
+  const savedInputs = {};
+  $$("input,select,textarea", app).forEach(el=>{
+    if(el.id) savedInputs[el.id] = (el.type==="checkbox") ? el.checked : el.value;
+  });
+  renderRoute();
+  Object.keys(savedInputs).forEach(id=>{
+    const el = document.getElementById(id); if(!el) return;
+    if(el.type==="checkbox") el.checked = savedInputs[id]; else el.value = savedInputs[id];
+  });
+}
+function applyStaticI18n(){
+  $$("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  const lb = $("#langBtn");
+  if(lb) lb.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg><span>${t("langName")}</span>`;
+  $("#footCats").innerHTML = CATS.map(c=>`<li><a href="#/products/${c}">${esc(catLabel(c))}</a></li>`).join("");
+  const wa = `https://wa.me/919838946699?text=${encodeURIComponent(t("waMsg"))}`;
+  const wf = $("#waBtnFoot"); if(wf) wf.href = wa;
+  $$(".wa-msg").forEach(el=>el.href = wa);
+}
+$("#langBtn").addEventListener("click", ()=> setLang(lang==="en" ? "hi" : "en"));
+
+/* mobile nav */
+$("#burger").addEventListener("click", ()=>{
+  const nav = $("#mobileNav"), open = nav.classList.toggle("open");
+  $("#burger").setAttribute("aria-expanded", String(open));
+});
+$$("#mobileNav a").forEach(a=>a.addEventListener("click", ()=>{
+  $("#mobileNav").classList.remove("open");
+  $("#burger").setAttribute("aria-expanded","false");
+}));
+
+/* clear demo data */
+function clearAllData(){
+  if(!confirmAct(t("confirmClear"))) return;
+  [K.cart, K.orders, K.enquiries, K.products].forEach(k=>Store.remove(k));
+  state.cart=[]; state.orders=[]; state.enquiries=[]; state.products=loadProducts();
+  state.lastOrder=null; state.lastEnq=null;
+  updateCartBadge(); toast(t("dataCleared"),"okk"); renderRoute();
+}
+$("#clearDataBtn").addEventListener("click", clearAllData);
+
+/* ==========================================================
+   INIT
+   ========================================================== */
+(function init(){
+  $("#year").textContent = new Date().getFullYear();
+  if(!Store.ok){
+    const w = $("#storageWarn"); w.hidden = false; w.textContent = I18N[lang].storageWarn;
+  }
+  applyStaticI18n();
+  updateCartBadge();
+  renderRoute();
+})();
+</script>
+</body>
+</html>
